@@ -1,0 +1,33 @@
+OKTN (Oktaneia) — Change log
+============================
+Plain-text release notes. Newest first. One heading per version:
+[version] — YYYY-MM-DD — release name
+Then dash bullets, wrapped lines indented by two spaces.
+
+[0.3.0] — 2026-12-26 — Early access
+- Published the early access web demo on GitHub Pages (repo `oktaneiastudios/OKTN-STUDIO`, site `oktaneiastudios.github.io/OKTN-STUDIO`).
+- Wired the GitHub URL in `site-config.js`: the Download band's GitHub card and footer link to the live repo, and the download button reads "Get it on GitHub" until a packaged release ZIP is uploaded (set `SITE.downloadUrl` to switch it to a direct "Download the app").
+- Removed the seeded feedback entries and the `SAMPLE_FEEDBACK` array. The board now starts empty ("No feedback yet."), explains that entries stay in this browser, and links to a pre-filled GitHub issue for real reports.
+- Sample albums stay (5 albums, 39 frames across four layouts) so testers can try every layout, captions/stories and theme preset.
+- Early access markers: release named "Early access", the hero burst sticker and step line now read from `SITE.version` / `SITE.versionName`, and the ticker and copy explain that this is an early access demo.
+- Added Open Graph / Twitter preview meta with a 1200×630 `assets/og-cover.png` paper/acid poster card, `.nojekyll` for GitHub Pages, and an MIT `LICENSE`.
+
+[0.2.0] — 2026-12-26 — The Oktaneia showcase
+- Rebranded the app and demo site from PROOF to OKTN (full name Oktaneia), including the Studio chrome, seed copy, docs and page titles.
+- Reworked the landing page into a showcase: an "about" hero explaining the app, the album wall, a download strip with GitHub placeholder, an About Me section, a Feedback area and a Change log.
+- Added Light and Dark themes that apply across the whole site. Light is the warm Gallery paper look in both rooms; Dark is monochrome.
+- Added Studio → Settings with the Light/Dark switch and colour presets (Oktaneia Paper, Ember, Tide, Bloom) plus a Custom preset placeholder. Theme controls live in the Gallery top bar and Studio chrome too.
+- Photos can now carry a caption in every layout; captions render under the frame in Contact, Mosaic and Feature and in the side margin in Editorial.
+- Editorial layout reworked: frames keep their true ratio, centred in a viewport-height spread, with optional per-photo Story text in the open margin.
+- Studio shortcuts: published albums get a direct View in Gallery action from the dashboard, library and after publishing.
+- Feedback form with ratings and comments. Entries are validated, saved locally in this browser, and sample entries are included until a backend is connected.
+- Improved contrast in Dark and every colour preset across the Gallery, Showcase and Studio: accent fills always carry dark on-acid ink, and hovered links and toggles, checked rating stars, category tags, chart tooltips and selected states were corrected.
+- Fixed the Light/Dark switch in Dark mode: the thumb turns light, the sun keeps dark ink on it and the moon turns light on the dark track.
+- Category tags in the Gallery now share the 2px paper radius, and Studio Settings cards gained readable dark/preset states.
+
+[0.1.0] — 2026-09-20 — First PROOF build
+- Local-first shoot archive with a dark Studio and paper-editorial Gallery.
+- Upload shoots by file, folder or drop; EXIF autofill; edit title, category, date, location, client, gear and journal note.
+- Four album layouts: Contact, Mosaic, Feature and Editorial, with cover selection, frame ordering and live preview.
+- Full-screen lightbox with keyboard, swipe, idle-hide controls and fullscreen; draft and published states.
+- IndexedDB persistence, sample albums that can be removed and restored, and a durable dirty-form guard.

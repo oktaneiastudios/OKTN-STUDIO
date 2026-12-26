@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-mode="gallery">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OKTN (Oktaneia) — Shoot archive for photographers</title>
+  <meta name="description" content="OKTN (Oktaneia) is a local-first shoot archive for photographers: upload a shoot in the Studio, caption and shape it into an album, and publish it to a paper-editorial Gallery.">
+  <link rel="canonical" href="https://oktaneiastudios.github.io/OKTN-STUDIO/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OKTN (Oktaneia)">
+  <meta property="og:title" content="OKTN (Oktaneia) — Shoot archive for photographers">
+  <meta property="og:description" content="Early access demo: a local-first shoot archive for photographers. Upload a shoot, caption every frame, publish it to a paper-editorial Gallery — free, in your browser.">
+  <meta property="og:url" content="https://oktaneiastudios.github.io/OKTN-STUDIO/">
+  <meta property="og:image" content="https://oktaneiastudios.github.io/OKTN-STUDIO/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OKTN (Oktaneia) early access — Shoot. Keep. Show. A shoot archive that hangs like a magazine.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OKTN (Oktaneia) — Shoot archive for photographers">
+  <meta name="twitter:description" content="Early access demo: a local-first shoot archive for photographers. Shoot. Keep. Show.">
+  <meta name="twitter:image" content="https://oktaneiastudios.github.io/OKTN-STUDIO/assets/og-cover.png">
+  <meta name="theme-color" content="#f2eee4">
+  <script>
+    // Apply the saved theme before first paint so neither room flashes the wrong palette.
+    try {
+      var t = JSON.parse(localStorage.getItem('oktn-theme') || 'null') || {};
+      var d = document.documentElement;
+      d.dataset.theme = t.mode === 'dark' ? 'dark' : 'light';
+      d.dataset.preset = ['paper', 'ember', 'tide', 'bloom'].indexOf(t.preset) >= 0 ? t.preset : 'paper';
+    } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/gallery.css">
+  <link rel="stylesheet" href="styles/showcase.css">
+  <link rel="stylesheet" href="styles/studio.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">OKTN (Oktaneia) needs JavaScript to run. Please enable it and reload this page.</div>
+  </noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
