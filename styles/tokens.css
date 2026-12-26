@@ -1,0 +1,566 @@
+/* OKTN (Oktaneia) — design tokens, faces and theme system.
+   One archive, two rooms, one theme.
+   Light = warm paper + ink + acid yellow (Gallery editorial vocabulary).
+   Dark  = pure monochrome. Presets swap the accent + tints across the whole site. */
+
+@font-face {
+  font-family: "Archivo Black";
+  src: url("../assets/fonts/archivo-black.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../assets/fonts/dm-mono-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../assets/fonts/dm-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../assets/fonts/dm-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ====================================================================== */
+/* LIGHT — warm paper editorial (default)                                  */
+/* ====================================================================== */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --f-display: "Archivo Black", "Arial Black", "Helvetica Neue", sans-serif;
+  --f-ui: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "DM Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Paper + ink */
+  --paper: #f2eee4;
+  --paper-2: #e8e2d2;
+  --paper-3: #fbf8f0;
+  --ink: #0e0e0c;
+  --ink-2: #292822;
+  --ink-soft: #46443c;
+  --muted: #5e5a4e;
+  --rule: rgba(14, 14, 12, 0.16);
+  --rule-strong: rgba(14, 14, 12, 0.46);
+
+  /* Accent + category tints */
+  --acid: #efe03c;
+  --acid-2: #d9c924;
+  --acid-soft: #f6e94b;
+  --on-acid: #0e0e0c;
+  --tint-lav: #d6c7f5;
+  --tint-peach: #f7c7a2;
+  --tint-mint: #bde8d2;
+  --tint-sky: #b9d9f2;
+  --tint-acid: #f0e05a;
+  --tint-pink: #f6bcd3;
+  --cat-editorial: #cdb91c;
+  --cat-wedding: #9b7bea;
+  --cat-portrait: #e88d58;
+  --cat-street: #3fb98b;
+  --cat-landscape: #5b9de0;
+  --cat-studio: #e276a2;
+
+  /* Status hues */
+  --red: #e05343;
+  --amber: #8a5a00;
+
+  /* Inverted bands + cinema overlays */
+  --inverse-bg: var(--ink);
+  --inverse-ink: var(--paper);
+  --cta-bg: #0e0e0c;
+  --cta-ink: #f2eee4;
+  --cta-accent: var(--acid);
+  --cta-muted: rgba(242, 238, 228, 0.72);
+  --cta-shadow: #f2eee4;
+  --toast-bg: #141412;
+  --toast-ink: #f2eee4;
+  --toast-dot: var(--acid);
+  --lb-bg: #0b0b0a;
+  --lb-ink: #f2eee4;
+  --lb-muted: rgba(242, 238, 228, 0.68);
+  --lb-line: rgba(242, 238, 228, 0.34);
+  --lb-nav-bg: rgba(11, 11, 10, 0.62);
+
+  /* ---- Studio — same paper room, tool layout ------------------------- */
+  --s-bg: var(--paper);
+  --s-side-bg: color-mix(in srgb, var(--paper-2) 68%, var(--paper));
+  --s-panel: var(--paper-3);
+  --s-panel-2: color-mix(in srgb, var(--paper-2) 72%, var(--paper));
+  --s-panel-3: color-mix(in srgb, var(--paper-2) 88%, var(--ink) 12%);
+  --s-card-bg: var(--paper-3);
+  --s-panel-grad: linear-gradient(180deg, var(--paper-3), color-mix(in srgb, var(--paper) 70%, var(--paper-3)));
+  --s-top-bg: color-mix(in srgb, var(--paper) 88%, transparent);
+  --s-line: rgba(14, 14, 12, 0.15);
+  --s-line-2: rgba(14, 14, 12, 0.3);
+  --s-line-2-hover: rgba(14, 14, 12, 0.55);
+  --s-line-soft: rgba(14, 14, 12, 0.085);
+  --s-text: var(--ink);
+  --s-text-strong: var(--ink);
+  --s-text-soft: color-mix(in srgb, var(--ink) 84%, var(--paper));
+  --s-muted: color-mix(in srgb, var(--ink) 68%, var(--paper));
+  --s-dim: color-mix(in srgb, var(--ink) 56%, var(--paper));
+  --s-inset: color-mix(in srgb, var(--paper-2) 90%, var(--paper));
+  --s-well: color-mix(in srgb, var(--paper-3) 55%, var(--paper));
+  --s-well-soft: rgba(14, 14, 12, 0.025);
+  --s-input-bg: var(--paper-3);
+  --s-input-bg-focus: color-mix(in srgb, var(--paper-3) 60%, #fff);
+  --s-placeholder: color-mix(in srgb, var(--ink) 44%, var(--paper));
+  --s-hover-bg: rgba(14, 14, 12, 0.045);
+  --s-track-bg: color-mix(in srgb, var(--paper-2) 88%, var(--ink) 12%);
+  --s-mock-bg: color-mix(in srgb, var(--paper-2) 62%, var(--paper));
+  --s-avatar-bg: linear-gradient(160deg, var(--paper-3), var(--paper-2));
+  --s-tooltip-bg: #0e0e0c;
+  --s-tooltip-ink: #f2eee4;
+  --s-tooltip-accent: var(--acid);
+  --s-scrim: rgba(14, 14, 12, 0.5);
+  --s-dialog-backdrop: rgba(14, 14, 12, 0.55);
+  --s-dialog-bg: var(--paper-3);
+  --s-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --s-shadow-sm: 2px 2px 0 rgba(14, 14, 12, 0.12);
+  --s-shadow-md: 0 12px 26px -18px rgba(14, 14, 12, 0.4);
+  --s-shadow-lg: 0 24px 60px -24px rgba(14, 14, 12, 0.35);
+  --s-drawer-shadow: 18px 0 46px rgba(14, 14, 12, 0.24);
+  --s-seg-shadow: 0 1px 2px rgba(14, 14, 12, 0.12);
+  --s-brand-mark-bg: linear-gradient(160deg, var(--acid-soft), var(--acid-2));
+  --s-brand-shadow: 0 4px 12px -5px rgba(14, 14, 12, 0.35);
+  --s-brand-inset: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --s-primary-border: var(--ink);
+  --s-primary-shadow: 3px 3px 0 var(--ink);
+  --s-primary-shadow-hover: 4px 4px 0 var(--ink);
+  --s-toggle-checked-bg: #fffdf7;
+  --s-toggle-checked-ink: var(--ink);
+  --s-toggle-checked-shadow: inset 0 0 0 1px rgba(14, 14, 12, 0.24), 0 1px 3px rgba(14, 14, 12, 0.12);
+  --s-focus-halo: rgba(14, 14, 12, 0.12);
+
+  /* Accent roles (derived from --acid so presets only swap a few values) */
+  --em: var(--acid);
+  --em-2: var(--acid-2);
+  --on-em: var(--on-acid);
+  --em-text: #5c5200;
+  --em-text-strong: #3e3700;
+  --em-strong: var(--ink);
+  --em-line: color-mix(in srgb, var(--em-text) 42%, transparent);
+  --em-line-soft: color-mix(in srgb, var(--em-text) 24%, transparent);
+  --em-tint: color-mix(in srgb, var(--em) 26%, transparent);
+  --em-tint-soft: color-mix(in srgb, var(--em) 12%, transparent);
+  --em-glow: transparent;
+  --em-glow-1: transparent;
+  --em-glow-2: transparent;
+
+  --nav-active-bg: linear-gradient(90deg, color-mix(in srgb, var(--em) 52%, transparent), color-mix(in srgb, var(--em) 14%, transparent));
+  --nav-active-ink: var(--ink);
+  --nav-active-ring: color-mix(in srgb, var(--ink) 24%, transparent);
+  --bar-fill-bg: linear-gradient(180deg, color-mix(in srgb, var(--em) 82%, #fff 18%), var(--em-2));
+  --bar-fill-glow: none;
+  --bar-line: color-mix(in srgb, var(--ink) 22%, transparent);
+  --bar-bg: color-mix(in srgb, var(--ink) 5%, transparent);
+  --progress-fill: linear-gradient(90deg, var(--em-2), var(--em));
+  --ed-drop-bg: radial-gradient(460px 180px at 50% 0%, color-mix(in srgb, var(--em) 22%, transparent), transparent 72%), var(--paper-3);
+  --ed-drop-drag-bg: radial-gradient(460px 180px at 50% 0%, color-mix(in srgb, var(--em) 42%, transparent), transparent 72%), var(--paper-3);
+  --ed-layout-active-bg: linear-gradient(180deg, color-mix(in srgb, var(--em) 34%, transparent), color-mix(in srgb, var(--em) 8%, transparent));
+  --ed-layout-active-shadow: 0 0 0 1px var(--em-line), 3px 3px 0 rgba(14, 14, 12, 0.12);
+  --mock-cell-line: rgba(14, 14, 12, 0.24);
+  --mock-cell-bg: rgba(14, 14, 12, 0.07);
+  --mock-cell-line-strong: rgba(14, 14, 12, 0.6);
+  --mock-preview-line: rgba(14, 14, 12, 0.2);
+  --mock-preview-bg: rgba(14, 14, 12, 0.06);
+  --mock-aside-line: rgba(14, 14, 12, 0.28);
+  --mock-aside-accent: var(--ink);
+  --drop-glow: 0 0 0 1px rgba(14, 14, 12, 0.18);
+
+  /* Danger + draft tones */
+  --s-danger-bg: rgba(214, 69, 54, 0.1);
+  --s-danger-bg-hover: rgba(214, 69, 54, 0.18);
+  --s-danger-line: rgba(214, 69, 54, 0.4);
+  --s-danger-ink: #8f2b20;
+  --s-danger-fill: #d64536;
+  --s-danger-fill-ink: #fff7f4;
+  --amber-ink: #7a4e00;
+  --amber-line: rgba(138, 90, 0, 0.36);
+  --amber-tint: rgba(242, 199, 92, 0.26);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1, 0.64, 1); /* soft settle — no overshoot */
+
+  /* Layout */
+  --gutter: clamp(16px, 2.4vw, 36px);
+  --maxw: 1520px;
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  /* Motion durations */
+  --t-fast: 160ms;
+  --t-med: 280ms;
+  --t-slow: 520ms;
+}
+
+/* ====================================================================== */
+/* DARK — monochrome (Paper preset) + shared dark neutral structure        */
+/* ====================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0d0d0c;
+  --paper-2: #171716;
+  --paper-3: #20201e;
+  --ink: #f2f2ee;
+  --ink-2: #dcdcd7;
+  --ink-soft: #bcbcb6;
+  --muted: #9a9a94;
+  --rule: rgba(242, 242, 238, 0.16);
+  --rule-strong: rgba(242, 242, 238, 0.46);
+
+  --acid: #f2f2ee;
+  --acid-2: #d2d2cc;
+  --acid-soft: #ffffff;
+  --on-acid: #0b0b0a;
+  --tint-lav: #3d3d3a;
+  --tint-peach: #494844;
+  --tint-mint: #353532;
+  --tint-sky: #42423e;
+  --tint-acid: #52514c;
+  --tint-pink: #423f3c;
+  --cat-editorial: #f2f2ee;
+  --cat-wedding: #c9c9c3;
+  --cat-portrait: #a9a9a3;
+  --cat-street: #8d8d88;
+  --cat-landscape: #d6d6d0;
+  --cat-studio: #b5b5af;
+
+  --red: #f2f2ee;
+  --amber: #d0d0ca;
+
+  --inverse-bg: var(--paper-3);
+  --inverse-ink: var(--ink);
+  --cta-bg: #181817;
+  --cta-ink: #f2f2ee;
+  --cta-accent: #f2f2ee;
+  --cta-muted: rgba(242, 242, 238, 0.66);
+  --cta-shadow: #f2f2ee;
+  --toast-bg: #f0f0ec;
+  --toast-ink: #101010;
+  --toast-dot: #101010;
+  --lb-bg: #070707;
+  --lb-ink: #f2f2ee;
+  --lb-muted: rgba(242, 242, 238, 0.64);
+  --lb-line: rgba(242, 242, 238, 0.34);
+  --lb-nav-bg: rgba(7, 7, 7, 0.68);
+
+  --s-bg: #0c0c0b;
+  --s-side-bg: #10100f;
+  --s-panel: #141413;
+  --s-panel-2: #1a1a18;
+  --s-panel-3: #222220;
+  --s-card-bg: #141413;
+  --s-panel-grad: linear-gradient(180deg, #191917, #111110);
+  --s-top-bg: rgba(12, 12, 11, 0.86);
+  --s-line: rgba(242, 242, 238, 0.1);
+  --s-line-2: rgba(242, 242, 238, 0.22);
+  --s-line-2-hover: rgba(242, 242, 238, 0.42);
+  --s-line-soft: rgba(242, 242, 238, 0.065);
+  --s-text: var(--ink);
+  --s-text-strong: var(--ink);
+  --s-text-soft: #cfcfc9;
+  --s-muted: #9a9a94;
+  --s-dim: #787873;
+  --s-inset: #0f0f0e;
+  --s-well: #0f0f0e;
+  --s-well-soft: rgba(255, 255, 255, 0.02);
+  --s-input-bg: #0f0f0e;
+  --s-input-bg-focus: #131312;
+  --s-placeholder: #6c6c67;
+  --s-hover-bg: rgba(255, 255, 255, 0.045);
+  --s-track-bg: #222220;
+  --s-mock-bg: #0f0f0e;
+  --s-avatar-bg: linear-gradient(160deg, #2b2b28, #191918);
+  --s-tooltip-bg: #242422;
+  --s-tooltip-ink: #f2f2ee;
+  --s-tooltip-accent: var(--ink);
+  --s-scrim: rgba(0, 0, 0, 0.62);
+  --s-dialog-backdrop: rgba(0, 0, 0, 0.72);
+  --s-dialog-bg: #161615;
+  --s-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --s-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --s-shadow-md: 0 16px 34px -18px rgba(0, 0, 0, 0.7);
+  --s-shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.62);
+  --s-drawer-shadow: 24px 0 60px rgba(0, 0, 0, 0.55);
+  --s-seg-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --s-brand-mark-bg: var(--em);
+  --s-brand-shadow: 0 6px 18px -6px rgba(255, 255, 255, 0.16);
+  --s-brand-inset: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --s-primary-border: transparent;
+  --s-primary-shadow: 0 10px 24px -12px rgba(255, 255, 255, 0.28);
+  --s-primary-shadow-hover: 0 12px 28px -12px rgba(255, 255, 255, 0.42);
+  --s-toggle-checked-bg: #242422;
+  --s-toggle-checked-ink: var(--ink);
+  --s-toggle-checked-shadow: inset 0 0 0 1px var(--s-line-2), 0 3px 8px rgba(0, 0, 0, 0.35);
+  --s-focus-halo: rgba(255, 255, 255, 0.12);
+
+  --em: var(--acid);
+  --em-2: var(--acid-2);
+  --on-em: var(--on-acid);
+  --em-text: #f2f2ee;
+  --em-text-strong: #ffffff;
+  --em-strong: var(--em);
+  --em-line: color-mix(in srgb, var(--em) 38%, transparent);
+  --em-line-soft: color-mix(in srgb, var(--em) 22%, transparent);
+  --em-tint: color-mix(in srgb, var(--em) 11%, transparent);
+  --em-tint-soft: color-mix(in srgb, var(--em) 6%, transparent);
+  --em-glow: color-mix(in srgb, var(--em) 18%, transparent);
+  --em-glow-1: color-mix(in srgb, var(--em) 6%, transparent);
+  --em-glow-2: transparent;
+
+  --nav-active-bg: linear-gradient(90deg, color-mix(in srgb, var(--em) 16%, transparent), color-mix(in srgb, var(--em) 4%, transparent));
+  --nav-active-ink: var(--ink);
+  --nav-active-ring: color-mix(in srgb, var(--em) 22%, transparent);
+  --bar-fill-bg: linear-gradient(180deg, color-mix(in srgb, var(--em) 95%, #fff 5%), color-mix(in srgb, var(--em) 68%, #000 32%));
+  --bar-fill-glow: 0 0 20px -4px color-mix(in srgb, var(--em) 40%, transparent);
+  --bar-line: color-mix(in srgb, var(--em) 22%, transparent);
+  --bar-bg: color-mix(in srgb, var(--em) 7%, transparent);
+  --progress-fill: linear-gradient(90deg, var(--em-2), var(--em));
+  --ed-drop-bg: radial-gradient(460px 180px at 50% 0%, color-mix(in srgb, var(--em) 9%, transparent), transparent 72%), var(--s-panel);
+  --ed-drop-drag-bg: radial-gradient(460px 180px at 50% 0%, color-mix(in srgb, var(--em) 18%, transparent), transparent 72%), var(--s-panel-2);
+  --ed-layout-active-bg: linear-gradient(180deg, color-mix(in srgb, var(--em) 13%, transparent), color-mix(in srgb, var(--em) 4%, transparent));
+  --ed-layout-active-shadow: 0 0 0 1px var(--em-line), 0 12px 28px -16px color-mix(in srgb, var(--em) 35%, transparent);
+  --mock-cell-line: color-mix(in srgb, var(--em) 24%, transparent);
+  --mock-cell-bg: color-mix(in srgb, var(--em) 10%, transparent);
+  --mock-cell-line-strong: color-mix(in srgb, var(--em) 46%, transparent);
+  --mock-preview-line: rgba(255, 255, 255, 0.16);
+  --mock-preview-bg: rgba(255, 255, 255, 0.06);
+  --mock-aside-line: rgba(255, 255, 255, 0.24);
+  --mock-aside-accent: var(--em);
+  --drop-glow: 0 0 10px color-mix(in srgb, var(--em) 45%, transparent);
+
+  --s-danger-bg: rgba(255, 255, 255, 0.07);
+  --s-danger-bg-hover: rgba(255, 255, 255, 0.13);
+  --s-danger-line: rgba(255, 255, 255, 0.38);
+  --s-danger-ink: #f2f2ee;
+  --s-danger-fill: #f2f2ee;
+  --s-danger-fill-ink: #0e0e0c;
+  --amber-ink: #cfcfc9;
+  --amber-line: rgba(255, 255, 255, 0.3);
+  --amber-tint: rgba(255, 255, 255, 0.06);
+}
+
+/* ====================================================================== */
+/* THEME PRESETS — applied over light or dark                              */
+/* ====================================================================== */
+/* Ember — warm vermilion */
+:root[data-preset="ember"] {
+  --paper: #f4ece3;
+  --paper-2: #eadccd;
+  --paper-3: #fcf6ee;
+  --ink: #17100c;
+  --ink-2: #2d221c;
+  --ink-soft: #4a3a31;
+  --muted: #6a574b;
+  --rule: rgba(23, 16, 12, 0.16);
+  --rule-strong: rgba(23, 16, 12, 0.46);
+  --acid: #ff7a45;
+  --acid-2: #e65a24;
+  --acid-soft: #ff946a;
+  --em-text: #a63a14;
+  --em-text-strong: #7d280c;
+  --tint-lav: #f0c7df;
+  --tint-peach: #ffc79f;
+  --tint-mint: #e9d3b5;
+  --tint-sky: #f4c7c2;
+  --tint-acid: #ffb38a;
+  --tint-pink: #f6bfc9;
+  --cat-editorial: #e6602c;
+  --cat-wedding: #d26fb0;
+  --cat-portrait: #f09452;
+  --cat-street: #c58a3d;
+  --cat-landscape: #d98a7e;
+  --cat-studio: #e56f86;
+  --amber: #8a4a00;
+}
+:root[data-theme="dark"][data-preset="ember"] {
+  --paper: #110d0b;
+  --paper-2: #1b1512;
+  --paper-3: #251d19;
+  --ink: #f6efea;
+  --ink-2: #e2d6ce;
+  --ink-soft: #c4b5ab;
+  --muted: #a39186;
+  --acid: #ff7a52;
+  --acid-2: #e05c36;
+  --acid-soft: #ff9470;
+  --on-acid: #170b07;
+  --em-text: #ff8a64;
+  --em-text-strong: #ffb093;
+  --cat-editorial: #ff8a5c;
+  --cat-wedding: #e0a46a;
+  --cat-portrait: #ffb37a;
+  --cat-street: #d9875e;
+  --cat-landscape: #f3c29a;
+  --cat-studio: #e8a58e;
+  /* dark-room structural tokens (light preset values above are for paper) */
+  --rule: rgba(246, 239, 234, 0.16);
+  --rule-strong: rgba(246, 239, 234, 0.46);
+  --amber: #ffb38a;
+  --tint-lav: #45302c;
+  --tint-peach: #4f3325;
+  --tint-mint: #3a3630;
+  --tint-sky: #43352f;
+  --tint-acid: #4a3524;
+  --tint-pink: #482e2b;
+}
+
+/* Tide — cool sea-glass */
+:root[data-preset="tide"] {
+  --paper: #eef0ea;
+  --paper-2: #e0e5dd;
+  --paper-3: #f8faf4;
+  --ink: #0a1416;
+  --ink-2: #1d2c30;
+  --ink-soft: #34454a;
+  --muted: #53646a;
+  --rule: rgba(10, 20, 22, 0.16);
+  --rule-strong: rgba(10, 20, 22, 0.46);
+  --acid: #5fd2e3;
+  --acid-2: #2db3c9;
+  --acid-soft: #84deec;
+  --on-acid: #051d22;
+  --em-text: #0b6577;
+  --em-text-strong: #084b58;
+  --tint-lav: #c3d9f3;
+  --tint-peach: #bfe6ea;
+  --tint-mint: #b8e8d8;
+  --tint-sky: #a9d2f4;
+  --tint-acid: #9be4ef;
+  --tint-pink: #c8d6f0;
+  --cat-editorial: #1f97b0;
+  --cat-wedding: #5c8ee6;
+  --cat-portrait: #47b9c9;
+  --cat-street: #3cae90;
+  --cat-landscape: #2e88c9;
+  --cat-studio: #7c9fe0;
+  --amber: #7a5200;
+}
+:root[data-theme="dark"][data-preset="tide"] {
+  --paper: #0a0f10;
+  --paper-2: #111a1c;
+  --paper-3: #172426;
+  --ink: #edf4f4;
+  --ink-2: #d3e0e1;
+  --ink-soft: #b0c4c7;
+  --muted: #8ba2a6;
+  --acid: #6edbea;
+  --acid-2: #42bfd2;
+  --acid-soft: #92e6f1;
+  --on-acid: #052022;
+  --em-text: #8be7f3;
+  --em-text-strong: #b4f1f8;
+  --cat-editorial: #6edbea;
+  --cat-wedding: #7fb6f2;
+  --cat-portrait: #8fdcd6;
+  --cat-street: #63c7b2;
+  --cat-landscape: #8fc7f0;
+  --cat-studio: #a9c3f3;
+  /* dark-room structural tokens (light preset values above are for paper) */
+  --rule: rgba(237, 244, 244, 0.16);
+  --rule-strong: rgba(237, 244, 244, 0.46);
+  --amber: #8fe3ee;
+  --tint-lav: #24343a;
+  --tint-peach: #2f3b3c;
+  --tint-mint: #1f3c3d;
+  --tint-sky: #1d3442;
+  --tint-acid: #24403f;
+  --tint-pink: #303240;
+}
+
+/* Bloom — orchid / lilac */
+:root[data-preset="bloom"] {
+  --paper: #f4edf2;
+  --paper-2: #e8dce7;
+  --paper-3: #fcf7fb;
+  --ink: #170f15;
+  --ink-2: #2c2029;
+  --ink-soft: #463540;
+  --muted: #65525e;
+  --rule: rgba(23, 15, 21, 0.16);
+  --rule-strong: rgba(23, 15, 21, 0.46);
+  --acid: #ee93d6;
+  --acid-2: #d46bb9;
+  --acid-soft: #f4aae0;
+  --on-acid: #1d0a17;
+  --em-text: #8a2a6c;
+  --em-text-strong: #681d50;
+  --tint-lav: #dcc5f3;
+  --tint-peach: #f6c9dc;
+  --tint-mint: #cfe0ef;
+  --tint-sky: #d3cdf2;
+  --tint-acid: #f2b8e3;
+  --tint-pink: #f5c2d6;
+  --cat-editorial: #d061b8;
+  --cat-wedding: #8d72e0;
+  --cat-portrait: #e08bc0;
+  --cat-street: #9a7cd6;
+  --cat-landscape: #6c9ad8;
+  --cat-studio: #d96aa0;
+  --amber: #7f4c00;
+}
+:root[data-theme="dark"][data-preset="bloom"] {
+  --paper: #0f0b0e;
+  --paper-2: #19131a;
+  --paper-3: #231b24;
+  --ink: #f5eef3;
+  --ink-2: #e1d4dd;
+  --ink-soft: #c5b3bf;
+  --muted: #a48f9d;
+  --acid: #f09be0;
+  --acid-2: #d275c4;
+  --acid-soft: #f5b3e8;
+  --on-acid: #1d0a18;
+  --em-text: #f4b2e7;
+  --em-text-strong: #f9d0f1;
+  --cat-editorial: #f09be0;
+  --cat-wedding: #b79cf2;
+  --cat-portrait: #eda6d3;
+  --cat-street: #b49ce8;
+  --cat-landscape: #9cb8ee;
+  --cat-studio: #ef9ec4;
+  /* dark-room structural tokens (light preset values above are for paper) */
+  --rule: rgba(245, 238, 243, 0.16);
+  --rule-strong: rgba(245, 238, 243, 0.46);
+  --amber: #f3a9e6;
+  --tint-lav: #3a2b45;
+  --tint-peach: #493043;
+  --tint-mint: #303443;
+  --tint-sky: #2c3650;
+  --tint-acid: #4d2f4a;
+  --tint-pink: #492c47;
+}
+
+/* ====================================================================== */
+/* ROOM BACKGROUNDS                                                        */
+/* ====================================================================== */
+html[data-mode="gallery"] {
+  background: var(--paper);
+}
+html[data-mode="studio"] {
+  background: var(--s-bg);
+}

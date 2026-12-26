@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T00:00:00.000Z",
+  "title": "OKTN",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "description": "Light page ground in both rooms (Oktaneia Paper) — warm stock paper #f2eee4, never pure white."
+      },
+      "paper-2": {
+        "role": "neutral",
+        "description": "Recessed paper blocks: Studio sidebar and fields, feedback summary panel, meta chips, hover fills."
+      },
+      "paper-3": {
+        "role": "neutral",
+        "description": "Raised paper: Studio panels and cards, search inputs, feedback form, preview wells."
+      },
+      "ink": {
+        "role": "neutral",
+        "description": "Headlines, borders, inverse bands, active filter chips; flips to light ink #f2f2ee in Dark."
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "description": "Gallery body copy and album journal text; ledger date column."
+      },
+      "muted": {
+        "role": "neutral",
+        "description": "DM Mono labels, metadata and secondary print captions."
+      },
+      "acid": {
+        "role": "primary",
+        "description": "The one loud Light accent (ticker, burst sticker, primary buttons, link-underline wipes, focus offsets). In Dark it resolves to light monochrome #f2f2ee; presets swap it for Ember vermilion, Tide cyan or Bloom lilac-pink."
+      },
+      "on-acid": {
+        "role": "neutral",
+        "description": "The only ink placed on --acid / --em fills: always dark #0e0e0c in both modes, so accent fills stay readable."
+      },
+      "tint-lavender": {
+        "role": "accent",
+        "description": "Category tag fill (Wedding); each preset carries its own tints."
+      },
+      "tint-peach": {
+        "role": "accent",
+        "description": "Category tag fill (Portrait)."
+      },
+      "tint-mint": {
+        "role": "accent",
+        "description": "Category tag fill (Street)."
+      },
+      "tint-sky": {
+        "role": "accent",
+        "description": "Category tag fill (Landscape)."
+      },
+      "tint-pink": {
+        "role": "accent",
+        "description": "Category tag fill (Studio)."
+      },
+      "em-text": {
+        "role": "primary",
+        "description": "Accent text on paper (live status, links, selected states) in Studio; #5c5200 in Paper, brightening per preset and in Dark."
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "description": "Dark page ground in both rooms — near-black monochrome stock #0d0d0c."
+      },
+      "dark-panel": {
+        "role": "neutral",
+        "description": "Dark Studio card panel ground #141413."
+      },
+      "dark-panel-2": {
+        "role": "neutral",
+        "description": "Dark Studio recessed panel, ghost button and tab ground #222220."
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "description": "Dark-mode text and headline ink #f2f2ee (the Light --ink counterpart)."
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "description": "Dark-mode DM Mono labels and metadata #9a9a94."
+      },
+      "ember": {
+        "role": "primary",
+        "description": "Ember preset accent: vermilion #ff7a45 on warm sand #f4ece3 (dark variant #ff7a52 on #110d0b)."
+      },
+      "ember-ink": {
+        "role": "neutral",
+        "description": "Ember preset paper-family ink (the whole family shifts to warm brown-black)."
+      },
+      "tide": {
+        "role": "primary",
+        "description": "Tide preset accent: cyan #5fd2e3 on sea-glass #eef0ea (dark variant #6edbea on #0a0f10)."
+      },
+      "bloom": {
+        "role": "primary",
+        "description": "Bloom preset accent: lilac-pink #ee93d6 on orchid paper #f4edf2 (dark variant #f09be0 on #0f0b0e)."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "role": "display",
+        "description": "Landing hero \"SHOOT. KEEP. SHOW.\", giant footer OKTN wordmark and poster headlines in Archivo Black; fills the viewport width."
+      },
+      "title": {
+        "role": "heading",
+        "description": "Showcase section titles and album page titles in Archivo Black; tile titles use the same face at label scale."
+      },
+      "body": {
+        "role": "body",
+        "description": "Showcase ledes, album journal, captions, stories and Studio supporting copy in Archivo variable."
+      },
+      "subtitle": {
+        "role": "label",
+        "description": "Studio controls, buttons, table row titles and field values (Archivo 600)."
+      },
+      "label": {
+        "role": "label",
+        "description": "DM Mono uppercase metadata used in both rooms: nav, chips, tags, counts, dates, spec tables."
+      },
+      "stat": {
+        "role": "display",
+        "description": "Studio stat card values and headline figures in Archivo 600 tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ink-button",
+        "value": "3px 3px 0 #efe03c",
+        "usage": "Gallery ink button at rest (acid offset); grows to 5px 5px on hover, 2px 2px on press. In Dark the offset uses the mono accent."
+      },
+      {
+        "name": "acid-button",
+        "value": "4px 4px 0 #0e0e0c",
+        "usage": "Gallery acid CTA at rest; 6px 6px on hover, 2px 2px on press. In Dark the offset flips to light ink."
+      },
+      {
+        "name": "line-button-hover",
+        "value": "3px 3px 0 #0e0e0c",
+        "usage": "Gallery line button while hovered (floods acid, on-acid ink)."
+      },
+      {
+        "name": "feedback-form",
+        "value": "6px 6px 0 #0e0e0c",
+        "usage": "Feedback form paper card; in Dark the same offset flips to light ink."
+      },
+      {
+        "name": "tile-hover",
+        "value": "8px 8px 0 #0e0e0c",
+        "usage": "Gallery album tile frame hover with -4px,-4px translate (3px 3px at rest on press)."
+      },
+      {
+        "name": "toggle-hover",
+        "value": "2px 2px 0 #0e0e0c",
+        "usage": "Gallery mode-toggle and site menu button hover; Studio chrome swaps to its soft shadow-sm."
+      },
+      {
+        "name": "studio-primary",
+        "value": "3px 3px 0 #0e0e0c",
+        "usage": "Studio primary accent button in Light (4px 4px 0 on hover); in Dark the solid offset gives way to a soft light lift."
+      },
+      {
+        "name": "studio-card",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.7)",
+        "usage": "Top inner highlight on Light Studio cards and panels (--s-card-shadow)."
+      },
+      {
+        "name": "studio-soft-sm",
+        "value": "2px 2px 0 rgba(14,14,12,0.12)",
+        "usage": "Light Studio small lift: active layout/settings cards, toasts, hovered presets."
+      },
+      {
+        "name": "studio-soft-md",
+        "value": "0 12px 26px -18px rgba(14,14,12,0.4)",
+        "usage": "Light Studio floating layer (preview card, menus, tooltips)."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 12px 26px -18px rgba(14,14,12,0.4)",
+        "usage": "Dark ink tooltip chip (sets the text in --s-tooltip-ink, numerals in the accent)."
+      },
+      {
+        "name": "lightbox",
+        "value": "0 24px 60px -24px rgba(14,14,12,0.35)",
+        "usage": "Lightbox frame and dialogs over the dark scrim."
+      }
+    ],
+    "motion": [
+      {
+        "name": "t-fast",
+        "value": "160ms",
+        "usage": "Hover/active colour, border and shadow transitions on controls."
+      },
+      {
+        "name": "t-med",
+        "value": "280ms",
+        "usage": "Panel and disclosure transitions; arrow-link underline wipes."
+      },
+      {
+        "name": "t-slow",
+        "value": "520ms",
+        "usage": "Larger reveals such as menus and shell transitions."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "usage": "Default deceleration curve for reveals, lifts and exits."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "usage": "Two-way state moves such as disclosure chevrons."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(0.34, 1, 0.64, 1)",
+        "usage": "Soft settle with no overshoot: mode-toggle thumb, toast entrance."
+      },
+      {
+        "name": "ticker",
+        "value": "ticker-scroll 36s linear infinite; paused on hover",
+        "usage": "Acid ticker marquee; frozen under prefers-reduced-motion."
+      },
+      {
+        "name": "tile-in",
+        "value": "640ms var(--ease-out) both, stagger 70ms",
+        "usage": "Gallery album tile entrance (translateY 20px to 0)."
+      },
+      {
+        "name": "frame-in",
+        "value": "560-640ms var(--ease-out) both, stagger 34-46ms",
+        "usage": "Album frame entrance across all four layouts (560ms Contact, 620ms Mosaic, 640ms Feature/Editorial)."
+      },
+      {
+        "name": "card-in",
+        "value": "520ms var(--ease-out) both, stagger 60ms",
+        "usage": "Studio stat card entrance."
+      },
+      {
+        "name": "bar-grow",
+        "value": "760ms var(--ease-out) both, stagger 55ms + 140ms",
+        "usage": "Studio activity chart bars growing from the baseline."
+      },
+      {
+        "name": "room-wipe",
+        "value": "clip-path inset wipe via View Transitions",
+        "usage": "Gallery to Studio switch when supported and motion is allowed; instant cut elsewhere."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xxs",
+        "value": "420px",
+        "usage": "Site header New-shoot label hides; sticker shrinks; editor pending chips and Studio toolbar rows fall to one column."
+      },
+      {
+        "name": "xs",
+        "value": "560px",
+        "usage": "Studio main padding tightens to 18px 13px; table icon buttons drop to 26x28px; Settings footer button goes full width; top bar gaps shrink."
+      },
+      {
+        "name": "sm",
+        "value": "720px",
+        "usage": "Gallery top bar shrinks (58px/56px) and nav becomes a drawer; Studio tables switch to the fixed ALBUM / STATUS / ACTIONS phone layout with edit folded into the title link."
+      },
+      {
+        "name": "md",
+        "value": "760px",
+        "usage": "Editor fields, spec list and layout hints stack; saved pill hides; Settings mode/preset grids and pending chips become one column."
+      },
+      {
+        "name": "lg",
+        "value": "820px",
+        "usage": "Editorial album rows become a column: photo, compact aside (index + caption), then story under the photo; Mosaic and Feature grids simplify."
+      },
+      {
+        "name": "xl",
+        "value": "900px",
+        "usage": "About hero and About Me / Feedback grids stack to one column; Studio stat cards go 2-up; layout picker goes 2-up."
+      },
+      {
+        "name": "2xl",
+        "value": "1020px",
+        "usage": "Studio sidebar becomes an off-canvas drawer with scrim; editor grid collapses to one column; site nav becomes a drawer; tables 861-1020 restore Category and Shoot-date columns."
+      },
+      {
+        "name": "3xl",
+        "value": "1120px",
+        "usage": "Library Category and Dashboard Shoot-date columns fold away."
+      },
+      {
+        "name": "4xl",
+        "value": "1180px",
+        "usage": "Gallery hero stacks; Download band and Studio two-column splits stack; Settings presets drop to 2-up; table cell padding tightens 1021-1180."
+      },
+      {
+        "name": "5xl",
+        "value": "1240px",
+        "usage": "Site mode toggle drops its word label; Studio \"View in Gallery\" label collapses to an icon; tables fold the Updated column."
+      },
+      {
+        "name": "5xl-plus",
+        "value": "1260px",
+        "usage": "Studio editor grid narrows to minmax(0,1fr) 308px and the layout picker goes 2-up."
+      },
+      {
+        "name": "6xl",
+        "value": "1380px",
+        "usage": "Studio library table folds its Layout column (all seven columns show above 1380px)."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gallery Button — Ink",
+      "className": "ds-btn-ink",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Download the app</a> <button class=\"ds-btn-ink\" type=\"button\" disabled>Download pending</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border: 1.5px solid #0e0e0c; border-radius: 2px; background: #0e0e0c; color: #f2eee4; box-shadow: 3px 3px 0 #efe03c; font-family: \"DM Mono\", ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.09em; line-height: 1; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-ink:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #efe03c; } .ds-btn-ink:focus-visible { outline: 2px solid #0e0e0c; outline-offset: 3px; } .ds-btn-ink:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #efe03c; } .ds-btn-ink[disabled] { opacity: 0.5; cursor: progress; }",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "disabled"
+      ]
+    },
+    {
+      "name": "Gallery Button — Acid",
+      "className": "ds-btn-acid",
+      "html": "<a class=\"ds-btn-acid\" href=\"#\">Read the change log</a>",
+      "css": ".ds-btn-acid { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border: 1.5px solid #0e0e0c; border-radius: 2px; background: #efe03c; color: #0e0e0c; box-shadow: 4px 4px 0 #0e0e0c; font-family: \"DM Mono\", ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.09em; line-height: 1; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms; } .ds-btn-acid:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0e0e0c; background: #f6e94b; } .ds-btn-acid:focus-visible { outline: 2px solid #0e0e0c; outline-offset: 3px; } .ds-btn-acid:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #0e0e0c; } .ds-btn-acid[disabled] { opacity: 0.5; cursor: not-allowed; }",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "disabled"
+      ]
+    },
+    {
+      "name": "Category Chip — Filter",
+      "className": "ds-chip",
+      "html": "<button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">Editorial <span class=\"ds-chip__n\">4</span></button> <button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Wedding <span class=\"ds-chip__n\">1</span></button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid #0e0e0c; border-radius: 2px; background: transparent; color: #0e0e0c; font-family: \"DM Mono\", ui-monospace, monospace; font-size: 10.5px; font-weight: 400; letter-spacing: 0.08em; line-height: 1; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color 160ms, color 160ms; } .ds-chip__n { font-size: 9px; opacity: 0.62; font-variant-numeric: tabular-nums; } .ds-chip:hover { background: #efe03c; color: #0e0e0c; } .ds-chip:focus-visible { outline: 2px solid #0e0e0c; outline-offset: 2px; } .ds-chip[aria-pressed=\"true\"] { background: #0e0e0c; color: #f2eee4; } .ds-chip[aria-pressed=\"true\"] .ds-chip__n { color: inherit; opacity: 0.76; }",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "selected"
+      ]
+    },
+    {
+      "name": "Mode Toggle",
+      "className": "ds-toggle",
+      "html": "<button class=\"ds-toggle\" type=\"button\" aria-pressed=\"false\" aria-label=\"Switch to dark theme\"><span class=\"ds-toggle__track\"><span class=\"ds-toggle__ico ds-toggle__ico--sun\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg></span><span class=\"ds-toggle__thumb\"></span><span class=\"ds-toggle__ico ds-toggle__ico--moon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z\"/></svg></span></span><span class=\"ds-toggle__label\">Light</span></button>",
+      "css": ".ds-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 5px 10px 5px 6px; border: 1px solid #0e0e0c; border-radius: 99px; background: transparent; color: #0e0e0c; font-family: \"DM Mono\", ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.08em; line-height: 1; text-transform: uppercase; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-toggle:hover { background: #efe03c; color: #0e0e0c; box-shadow: 2px 2px 0 #0e0e0c; transform: translate(-1px, -1px); } .ds-toggle:focus-visible { outline: 2px solid #0e0e0c; outline-offset: 2px; } .ds-toggle:active { transform: translate(0, 0); box-shadow: 1px 1px 0 #0e0e0c; } .ds-toggle__track { position: relative; display: inline-block; flex: none; width: 38px; height: 22px; border: 1px solid #0e0e0c; border-radius: 99px; background: #e8e2d2; } .ds-toggle__thumb { position: absolute; top: 1px; left: 1px; z-index: 1; width: 18px; height: 18px; border-radius: 50%; background: #0e0e0c; transition: transform 300ms cubic-bezier(0.34, 1, 0.64, 1), background-color 280ms ease; } .ds-toggle__ico { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 13px; height: 13px; transform: translateY(-50%); transition: color 280ms ease; } .ds-toggle__ico svg { width: 12px; height: 12px; } .ds-toggle__ico--sun { left: 4px; color: #f2eee4; } .ds-toggle__ico--moon { right: 4px; color: #0e0e0c; } .ds-toggle[aria-pressed=\"true\"] { border-color: #f2f2ee; color: #f2f2ee; } .ds-toggle[aria-pressed=\"true\"] .ds-toggle__track { border-color: #f2f2ee; background: #1a1a18; } .ds-toggle[aria-pressed=\"true\"] .ds-toggle__thumb { transform: translateX(16px); background: #f2f2ee; } .ds-toggle[aria-pressed=\"true\"] .ds-toggle__ico--sun { color: #0e0e0c; } .ds-toggle[aria-pressed=\"true\"] .ds-toggle__ico--moon { color: #f2f2ee; } .ds-toggle[aria-pressed=\"true\"]:hover { background: #f2f2ee; color: #0e0e0c; box-shadow: 2px 2px 0 #f2f2ee; }",
+      "states": [
+        "light",
+        "dark",
+        "hover"
+      ],
+      "note": "The Dark state is exposed through [aria-pressed=\"true\"] for preview: the thumb slides 16px and turns light (#f2f2ee), the sun on it takes #0e0e0c ink and the moon takes light ink on the dark track."
+    },
+    {
+      "name": "Ticker Bar",
+      "className": "ds-ticker",
+      "html": "<div class=\"ds-ticker\"><span class=\"ds-ticker__item\">★ OKTN · Oktaneia v0.2.0</span><span class=\"ds-ticker__item\">★ A local-first shoot archive for photographers</span><span class=\"ds-ticker__item\">★ Shoot → keep → caption → publish</span></div>",
+      "css": ".ds-ticker { display: flex; align-items: center; gap: 22px; height: 38px; padding: 0 22px; overflow: hidden; background: #efe03c; color: #0e0e0c; border-top: 1.5px solid #0e0e0c; border-bottom: 1.5px solid #0e0e0c; user-select: none; white-space: nowrap; } .ds-ticker__item { display: inline-flex; align-items: center; gap: 22px; font-family: \"Archivo Black\", \"Arial Black\", sans-serif; font-size: 12.5px; font-weight: 400; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; }",
+      "states": [
+        "default"
+      ]
+    },
+    {
+      "name": "Studio Button — Primary & Ghost",
+      "className": "ds-sbtn",
+      "html": "<button class=\"ds-sbtn ds-sbtn--primary\" type=\"button\">+ New shoot</button> <button class=\"ds-sbtn ds-sbtn--ghost\" type=\"button\">View gallery</button> <button class=\"ds-sbtn ds-sbtn--danger\" type=\"button\">Delete album</button>",
+      "css": ".ds-sbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid transparent; font-family: \"Archivo\", \"Segoe UI\", system-ui, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.005em; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms, box-shadow 160ms, transform 120ms; } .ds-sbtn:active { transform: translateY(1px); } .ds-sbtn:focus-visible { outline: 2px solid #0e0e0c; outline-offset: 2px; } .ds-sbtn--primary { background: #efe03c; color: #0e0e0c; border-color: #0e0e0c; box-shadow: 3px 3px 0 #0e0e0c; } .ds-sbtn--primary:hover { filter: brightness(1.04); box-shadow: 4px 4px 0 #0e0e0c; } .ds-sbtn--ghost { background: #ece7da; border-color: rgba(14, 14, 12, 0.3); color: #0e0e0c; } .ds-sbtn--ghost:hover { background: #e8e2d2; border-color: rgba(14, 14, 12, 0.55); } .ds-sbtn--danger { background: rgba(214, 69, 54, 0.1); border-color: rgba(214, 69, 54, 0.4); color: #8f2b20; } .ds-sbtn--danger:hover { background: rgba(214, 69, 54, 0.18); }",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "danger"
+      ]
+    },
+    {
+      "name": "Studio Stat Card",
+      "className": "ds-stat",
+      "html": "<div class=\"ds-stat\"><div class=\"ds-stat__top\"><span class=\"ds-stat__label\">Frames</span><span class=\"ds-stat__ico\">▣</span></div><p class=\"ds-stat__value\">39</p><p class=\"ds-stat__sub\">39 from sample albums</p></div>",
+      "css": ".ds-stat { display: flex; flex-direction: column; gap: 7px; padding: clamp(15px, 1.7vw, 21px); border: 1px solid rgba(14, 14, 12, 0.15); border-radius: 14px; background: #fbf8f0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); font-family: \"Archivo\", \"Segoe UI\", system-ui, sans-serif; color: #0e0e0c; } .ds-stat__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .ds-stat__label { font-family: \"DM Mono\", ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #6e6a61; } .ds-stat__ico { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(14, 14, 12, 0.3); background: #e8e2d2; color: #0e0e0c; font-size: 13px; } .ds-stat__value { margin: 0; font-family: \"Archivo\", \"Segoe UI\", system-ui, sans-serif; font-size: clamp(1.7rem, 2.5vw, 2.15rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .ds-stat__sub { margin: 0; font-size: 12px; line-height: 1.45; color: #716d64; } .ds-stat__sub b { color: #5c5200; font-weight: 500; }",
+      "states": [
+        "default"
+      ]
+    },
+    {
+      "name": "Studio Input",
+      "className": "ds-input",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Big Sur, CA\" aria-label=\"Location\"> <input class=\"ds-input\" type=\"text\" value=\"Salt &amp; Static\" aria-label=\"Title\" disabled style=\"margin-top:10px\">",
+      "css": ".ds-input { width: 100%; box-sizing: border-box; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(14, 14, 12, 0.3); background: #fbf8f0; color: #0e0e0c; font-family: \"Archivo\", \"Segoe UI\", system-ui, sans-serif; font-size: 14px; line-height: 1.4; transition: border-color 160ms, box-shadow 160ms, background-color 160ms; } .ds-input::placeholder { color: #8e8b85; } .ds-input:hover { border-color: rgba(14, 14, 12, 0.55); } .ds-input:focus { outline: none; border-color: rgba(92, 82, 0, 0.42); box-shadow: 0 0 0 3px rgba(14, 14, 12, 0.12); } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "Feedback Form Card",
+      "className": "ds-fbform",
+      "html": "<form class=\"ds-fbform\"><h3 class=\"ds-fbform__title\">Leave a rating <span>&amp; a comment</span></h3><div class=\"ds-fbform__label\">Your rating</div><div class=\"ds-fbform__rate\" role=\"radiogroup\" aria-label=\"Rating\"><span class=\"ds-fbform__opt\"><input type=\"radio\" name=\"ds-r\" id=\"ds-r1\" aria-label=\"1 star\"><label for=\"ds-r1\">★</label></span><span class=\"ds-fbform__opt\"><input type=\"radio\" name=\"ds-r\" id=\"ds-r2\" aria-label=\"2 stars\"><label for=\"ds-r2\">★</label></span><span class=\"ds-fbform__opt\"><input type=\"radio\" name=\"ds-r\" id=\"ds-r3\" aria-label=\"3 stars\"><label for=\"ds-r3\">★</label></span><span class=\"ds-fbform__opt\"><input type=\"radio\" name=\"ds-r\" id=\"ds-r4\" aria-label=\"4 stars\" checked><label for=\"ds-r4\">★</label></span><span class=\"ds-fbform__opt\"><input type=\"radio\" name=\"ds-r\" id=\"ds-r5\" aria-label=\"5 stars\"><label for=\"ds-r5\">★</label></span></div><label class=\"ds-fbform__label\" for=\"ds-fbc\">Your comment</label><textarea class=\"ds-fbform__area\" id=\"ds-fbc\" rows=\"3\" placeholder=\"What works, what could be better, what you'd want next…\"></textarea><div class=\"ds-fbform__foot\"><button class=\"ds-fbform__btn\" type=\"submit\">Post feedback</button><span class=\"ds-fbform__note\">Demo mode · saved in this browser only</span></div></form>",
+      "css": ".ds-fbform { display: flex; flex-direction: column; gap: 0; box-sizing: border-box; padding: 28px; border: 1.5px solid #0e0e0c; border-radius: 2px; background: #fbf8f0; box-shadow: 6px 6px 0 #0e0e0c; font-family: \"Archivo\", \"Segoe UI\", system-ui, sans-serif; color: #0e0e0c; } .ds-fbform__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0 0 18px; font-family: \"Archivo Black\", \"Arial Black\", sans-serif; font-weight: 400; font-size: 2rem; line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase; } .ds-fbform__title span { font-family: \"DM Mono\", ui-monospace, monospace; font-weight: 400; font-size: 10.5px; letter-spacing: 0.09em; color: #5e5a4e; } .ds-fbform__label { display: block; margin-bottom: 8px; font-family: \"DM Mono\", ui-monospace, monospace; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: #0e0e0c; } .ds-fbform__rate { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; } .ds-fbform__opt { position: relative; display: inline-flex; } .ds-fbform__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-fbform__opt label { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #0e0e0c; border-radius: 2px; background: #f2eee4; color: #0e0e0c; font-size: 18px; line-height: 1; cursor: pointer; transition: background-color 160ms, color 160ms, box-shadow 160ms, transform 160ms; } .ds-fbform__opt:hover label { background: #efe03c; color: #0e0e0c; } .ds-fbform__opt input:checked + label { background: #0e0e0c; color: #efe03c; box-shadow: 2px 2px 0 #efe03c; transform: translate(-1px, -1px); } .ds-fbform__opt input:checked:hover + label { background: #0e0e0c; color: #efe03c; } .ds-fbform__opt input:focus-visible + label { outline: 2px solid #0e0e0c; outline-offset: 2px; } .ds-fbform__area { box-sizing: border-box; width: 100%; min-height: 86px; padding: 10px 11px; border: 1px solid #0e0e0c; border-radius: 2px; background: #f2eee4; color: #0e0e0c; font: 400 14px/1.45 \"Archivo\", \"Segoe UI\", system-ui, sans-serif; resize: vertical; } .ds-fbform__area::placeholder { color: #5e5a4e; opacity: 1; } .ds-fbform__area:focus { outline: none; background: #fbf8f0; box-shadow: 3px 3px 0 #efe03c, 0 0 0 1px #0e0e0c; } .ds-fbform__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 14px; } .ds-fbform__btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border: 1.5px solid #0e0e0c; border-radius: 2px; background: #0e0e0c; color: #f2eee4; box-shadow: 3px 3px 0 #efe03c; font-family: \"DM Mono\", ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.09em; line-height: 1; text-transform: uppercase; cursor: pointer; transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-fbform__btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #efe03c; } .ds-fbform__btn:focus-visible { outline: 2px solid #0e0e0c; outline-offset: 3px; } .ds-fbform__note { flex: 1 1 170px; font-family: \"DM Mono\", ui-monospace, monospace; font-size: 9.5px; letter-spacing: 0.06em; line-height: 1.5; text-transform: uppercase; color: #5e5a4e; }",
+      "states": [
+        "default",
+        "checked",
+        "hover",
+        "focus-visible"
+      ],
+      "note": "In Dark the tokens flip: the card becomes #20201e with light ink #f2f2ee and a light offset shadow; checked rating labels switch their star to on-acid ink so it stays visible on the light ink fill."
+    },
+    {
+      "name": "Settings Preset Card",
+      "className": "ds-preset",
+      "html": "<button class=\"ds-preset is-active\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-preset__swatches\"><i style=\"background:#f2eee4\"></i><i style=\"background:#0e0e0c\"></i><i style=\"background:#efe03c\"></i></span><span class=\"ds-preset__txt\"><strong>Oktaneia Paper</strong><small>Warm paper, ink and acid yellow. In Dark it becomes pure monochrome.</small></span><span class=\"ds-preset__check\">✓</span></button>",
+      "css": ".ds-preset { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 0; padding: 12px; border: 1px solid rgba(14, 14, 12, 0.3); border-radius: 12px; background: #fbf8f0; color: #0e0e0c; text-align: left; cursor: pointer; font-family: \"Archivo\", \"Segoe UI\", system-ui, sans-serif; transition: border-color 160ms, box-shadow 160ms, transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms; } .ds-preset:hover { border-color: #33322f; transform: translateY(-1px); box-shadow: 2px 2px 0 rgba(14, 14, 12, 0.12); } .ds-preset:focus-visible { outline: 2px solid #efe03c; outline-offset: 2px; } .ds-preset.is-active { border-color: #5c5200; background: rgba(239, 224, 60, 0.12); box-shadow: inset 0 0 0 1px rgba(92, 82, 0, 0.42), 2px 2px 0 rgba(14, 14, 12, 0.12); } .ds-preset__swatches { display: flex; align-items: center; height: 32px; border-radius: 7px; overflow: hidden; border: 1px solid rgba(14, 14, 12, 0.3); } .ds-preset__swatches i { display: block; flex: 1 1 0; height: 100%; } .ds-preset__txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-right: 20px; } .ds-preset__txt strong { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600; } .ds-preset__txt small { font-size: 11.5px; line-height: 1.45; color: #716d64; } .ds-preset__check { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #efe03c; color: #0e0e0c; font-size: 11px; }",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active"
+      ]
+    }
+  ],
+  "narrative": {
+    "northStar": "Two Rooms, One Theme",
+    "overview": "OKTN (full name **Oktaneia**) is a shoot archive and showcase site with two rooms joined by a single object — the frame — and a single theme. The **Gallery** is the public room and the site's front door: a warm paper editorial world of Archivo Black poster type, ink rules, acid-yellow tape, category tints and hard offset shadows. Its landing page is the showcase itself: a hero that says what OKTN is (\"SHOOT. KEEP. SHOW.\") and marks the build as early access, an acid ticker, a Download band with the GitHub card, About Me, an empty-starting Feedback desk, the published album wall and a Change log parsed from `CHANGELOG.txt`.\n\nThe **Studio** is the workspace behind it. It no longer owns a separate darkroom palette: it shares the Gallery's vocabulary so the two rooms read as one product. In **Light** the Studio is paper too — framed by hairline rules, soft ink offsets and card panels on stock paper, with the accent used only for actions and state. In **Dark** the whole site is pure monochrome: near-black paper, light ink, light accents with dark ink on top. Presets — **Ember**, **Tide** and **Bloom** — swap the paper family and accent across both rooms, while **Oktaneia Paper** stays the default.\n\nThe site refuses the generic dashboard-plus-grid portfolio. The public side behaves like a printed photography magazine; the Studio behaves like a precise editorial tool. Moving between rooms is a gesture: a soft curtain reveal in browsers that support View Transitions, an instant cut elsewhere, and no motion at all under `prefers-reduced-motion`. Fonts are self-hosted (Archivo Black, Archivo variable, DM Mono); status is stated plainly (\"Saved in this browser\", \"Early access demo: saved in this browser only\"), sample albums stay and are flagged, and feedback is never seeded — the board starts empty and keeps entries in the browser with a GitHub issue link for real reports.",
+    "keyCharacteristics": [
+      "Two rooms, one theme: `data-theme` (`light` | `dark`) and `data-preset` (`paper` | `ember` | `tide` | `bloom`) on `<html>` drive both Gallery and Studio.",
+      "Light = warm paper `#f2eee4` + ink `#0e0e0c` + acid `#efe03c` in both rooms; Dark = near-black `#0d0d0c` + light ink `#f2f2ee` + monochrome accent `#f2f2ee`.",
+      "Poster type on paper, mono labels and hard offset shadows in the Gallery; Archivo controls, 10–14px tool radii and hairline borders in the Studio.",
+      "Captions travel with the frame: under the photograph in Contact, Mosaic and Feature; in the side margin on Editorial (with the story); always editable in the editor regardless of layout.",
+      "Motion that settles: titles, tiles and dialogs rise into place and stop; nothing bounces."
+    ],
+    "rules": [
+      {
+        "section": "Colors",
+        "name": "The Paper Is Never White Rule.",
+        "body": "The Light Gallery and Light Studio ground is stock paper (#f2eee4), never `#fff`. Pure white is only ever the lightest highlight inside a photograph or an input focus wash."
+      },
+      {
+        "section": "Colors",
+        "name": "The On-Acid Rule.",
+        "body": "Anything sitting on `--acid` or `--em` must take `--on-acid` / `--on-em` (always a dark ink), never `--ink` — in Dark `--ink` is light and would vanish on the accent. This covers ticker text, the burst sticker, hovered toggles and links, checked rating cells, open changelog toggles, and Studio primary buttons."
+      },
+      {
+        "section": "Colors",
+        "name": "The Acid Budget Rule.",
+        "body": "In Light, acid appears on at most two elements per viewport in the Gallery (for example ticker + one primary button); everything else earns attention through scale and ink. In Studio, accent is reserved for the primary action, selected state and data marks — never decoration."
+      },
+      {
+        "section": "Colors",
+        "name": "The One Theme Rule.",
+        "body": "No room owns a palette. `data-theme` and `data-preset` live on `<html>`, are written by `src/lib/theme.js` to `localStorage['oktn-theme']`, and are applied before first paint by the inline boot script in `index.html`. New UI must consume tokens (`var(--paper…)`, `var(--ink…)`, `var(--acid)`, `var(--on-acid)`, `var(--s-…)`, `var(--em)`, `var(--em-text)`) instead of hard-coded colours."
+      },
+      {
+        "section": "Typography",
+        "name": "The Poster Or Print Rule.",
+        "body": "On paper, type is either poster (Archivo Black, huge, uppercase, tight), running body (Archivo at reading size) or print label (DM Mono, tiny, tracked, uppercase). Archivo is never a display face on paper, and DM Mono never carries a paragraph."
+      },
+      {
+        "section": "Typography",
+        "name": "The Hard Shadow Rule.",
+        "body": "Paper never blurs and tools never stamp: Gallery and showcase surfaces raise elements with solid zero-blur ink or accent offsets; Studio panels use hairline borders, soft shadows and inset highlights instead."
+      }
+    ],
+    "dos": [
+      "**Do** treat Light and Dark as equals: test every new surface in Light, Dark and at least one preset (Ember/Tide/Bloom).",
+      "**Do** put `--on-acid` / `--on-em` ink on every acid or accent fill, and `--paper` ink on every `--ink` fill — never reuse `--ink` on an accent.",
+      "**Do** keep Light paper on stock `#f2eee4` (or the preset's paper) in both rooms; never use pure `#fff` as a surface.",
+      "**Do** keep hard, zero-blur offset shadows and 2px corners in the Gallery; soft 10–14px radii and hairline borders in the Studio.",
+      "**Do** reserve accents for action, selection and data: one primary accent element per viewport in the Gallery, accent only on primary actions/state in the Studio.",
+      "**Do** render captions close to the photo: below the frame in Contact / Mosaic / Feature, in the side margin on Editorial (with the story), and never crop a photograph to make the grid fit — Editorial uses `object-fit: contain`.",
+      "**Do** keep the caption and story fields editable in the editor for every layout so switching layouts never loses copy.",
+      "**Do** state storage plainly (\"Early access demo: saved in this browser only\", \"sample\") and keep sample albums marked as sample in Studio; never seed feedback — the board starts empty (\"No feedback yet.\") with a GitHub issue link for real reports; show a clear pending state when a download/feedback endpoint is not configured.",
+      "**Do** apply the theme before first paint (boot script + `html[data-theme]` / `data-preset`) and honour `prefers-reduced-motion` for the ticker, reveals, room curtain and chart animation."
+    ],
+    "donts": [
+      "**Don't** use raw hex colours or `rgba()` in component CSS — consume tokens or `color-mix()` over them.",
+      "**Don't** put text in `--acid` on `--paper` or `--ink`; accent text on paper uses `--em-text` / `--em-text-strong`.",
+      "**Don't** use the accent for decoration, drafts or destructive states in the Studio (drafts are amber, destructive states are red / danger tokens).",
+      "**Don't** show a draft album's contents on the Gallery wall — gate it with a notice and keep it out of counts.",
+      "**Don't** mix room vocabularies: no paper letterpress blocks inside Studio panels, no soft glows or pill tracks on the Gallery wall, except the deliberate live preview card and dark confirm dialogs.",
+      "**Don't** introduce bounce or elastic easing; motion decelerates and stops (`--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "766a7000cc60ae6133f1fe578cafbf7528c695412cf68692281a870e8dab24c9"
+  }
+}
