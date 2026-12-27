@@ -2,3 +2,6 @@
 Thumbs.db
 Desktop.ini
 *.log
+# Local-only engineering notes. Only curated, visitor-facing milestones go in
+# the public CHANGELOG.txt — never commit or deploy this file.
+DEVLOG.md

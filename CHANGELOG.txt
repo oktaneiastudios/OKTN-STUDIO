@@ -1,46 +1,33 @@
 OKTN (Oktaneia) — Change log
 ============================
-Plain-text release notes. Newest first. One heading per version:
+Public release notes shown on the landing page — milestones only.
+Newest first. One heading per release:
 [version] — YYYY-MM-DD — release name
 Then dash bullets, wrapped lines indented by two spaces.
 
-[0.4.1] — 2026-12-27 — Profile pictures
-- Added a social profile-picture kit in `assets/brand/social/`: full-bleed 1024×1024 PNG masters in three grounds — ink (primary), paper, and acid (ink letters with a paper-filled period) — plus 400×400 quick-upload copies of each, ready for Instagram, X, YouTube, TikTok, GitHub, Discord, Facebook and LinkedIn.
-- Every avatar is 1:1 with no baked-in rounded corners and the Stacked Poster lockup centred so its farthest point (the T's bottom-left corner) sits 44 px inside the inscribed circle at 1024 px; the mark stays legible in circle, rounded-square and square crops from 96 px down to 24 px.
-- Added SVG masters (`oktn-profile-ink.svg`, `oktn-profile-paper.svg`, `oktn-profile-acid.svg`) and a 1200×800 preview sheet (`oktn-profile-preview.png`) showing square, rounded and circle crops at feed sizes.
-- Version bump only: the app UI is unchanged from 0.4.0 apart from the version strings in the ticker, burst sticker, footer and Change log.
-
-[0.4.0] — 2026-12-27 — Stacked poster
-- New logo: the Stacked Poster. The wordmark becomes "OK" stacked over "TN." in Archivo Black outlines with the acid-yellow square period rotated -4°. The period is a real shape on purpose, not a typed full stop (the homepage giant footer wordmark stays plain text for now).
-- Added the brand kit in `assets/brand/`: `oktn-stacked.svg` (ink, transparent background), `oktn-stacked-reversed.svg` (paper letters + ink-stroked acid period for dark grounds), `oktn-mark.svg` (ink tile mark with rounded corners) and `oktn-logo-sheet.png` (1200×800 reference sheet).
-- New favicon and 180×180 `assets/apple-touch-icon.png` share the tile mark. The Gallery top bar now shows the mark instead of the plain text wordmark, and the Studio sidebar replaces its "O" chip with the mark.
-- Redrew the 1200×630 social preview card around the stacked logo and updated its alt text.
-- Removed the unused Studio brand mark tokens (`--s-brand-mark-bg`, `--s-brand-shadow`, `--s-brand-inset`).
+[0.4.1] — 2026-12-27 — The Stacked Poster
+- A new logo: OKTN signs itself as a stacked poster — "OK" stacked over "TN." in Archivo Black, closed by an acid-yellow square period set a few degrees off level.
+- The mark is now the tile in the Gallery top bar and Studio sidebar, and the favicon and home-screen icon.
+- Link previews carry the stacked lockup, and a set of profile pictures — full-bleed 1024 and 400 pixel squares in ink, paper and acid — is ready for social feeds, safe inside a circle crop.
 
 [0.3.0] — 2026-12-26 — Early access
-- Published the early access web demo on GitHub Pages (repo `oktaneiastudios/OKTN-STUDIO`, site `oktaneiastudios.github.io/OKTN-STUDIO`).
-- Wired the GitHub URL in `site-config.js`: the Download band's GitHub card and footer link to the live repo, and the download button reads "Get it on GitHub" until a packaged release ZIP is uploaded (set `SITE.downloadUrl` to switch it to a direct "Download the app").
-- Removed the seeded feedback entries and the `SAMPLE_FEEDBACK` array. The board now starts empty ("No feedback yet."), explains that entries stay in this browser, and links to a pre-filled GitHub issue for real reports.
-- Sample albums stay (5 albums, 39 frames across four layouts) so testers can try every layout, captions/stories and theme preset.
-- Early access markers: release named "Early access", the hero burst sticker and step line now read from `SITE.version` / `SITE.versionName`, and the ticker and copy explain that this is an early access demo.
-- Added Open Graph / Twitter preview meta with a 1200×630 `assets/og-cover.png` paper/acid poster card, `.nojekyll` for GitHub Pages, and an MIT `LICENSE`.
+- OKTN is live on GitHub Pages: the showcase, the demo Studio and the published album wall.
+- The Download band now points to the GitHub repo with a "Get it on GitHub" button; a packaged download is on the way.
+- The feedback board starts empty — no seeded entries. What you post stays in your browser, and the Feedback desk links to a pre-filled GitHub issue for real reports.
+- Early access labels up front explain that this is a demo, and the five sample albums stay (39 frames across four layouts) so every layout and theme can be tried.
 
 [0.2.0] — 2026-12-26 — The Oktaneia showcase
-- Rebranded the app and demo site from PROOF to OKTN (full name Oktaneia), including the Studio chrome, seed copy, docs and page titles.
-- Reworked the landing page into a showcase: an "about" hero explaining the app, the album wall, a download strip with GitHub placeholder, an About Me section, a Feedback area and a Change log.
-- Added Light and Dark themes that apply across the whole site. Light is the warm Gallery paper look in both rooms; Dark is monochrome.
-- Added Studio → Settings with the Light/Dark switch and colour presets (Oktaneia Paper, Ember, Tide, Bloom) plus a Custom preset placeholder. Theme controls live in the Gallery top bar and Studio chrome too.
-- Photos can now carry a caption in every layout; captions render under the frame in Contact, Mosaic and Feature and in the side margin in Editorial.
-- Editorial layout reworked: frames keep their true ratio, centred in a viewport-height spread, with optional per-photo Story text in the open margin.
-- Studio shortcuts: published albums get a direct View in Gallery action from the dashboard, library and after publishing.
-- Feedback form with ratings and comments. Entries are validated, saved locally in this browser, and sample entries are included until a backend is connected.
-- Improved contrast in Dark and every colour preset across the Gallery, Showcase and Studio: accent fills always carry dark on-acid ink, and hovered links and toggles, checked rating stars, category tags, chart tooltips and selected states were corrected.
-- Fixed the Light/Dark switch in Dark mode: the thumb turns light, the sun keeps dark ink on it and the moon turns light on the dark track.
-- Category tags in the Gallery now share the 2px paper radius, and Studio Settings cards gained readable dark/preset states.
+- OKTN takes its full name, Oktaneia, and retires its former build name PROOF across the app and site.
+- The landing page becomes a showcase: hero, acid ticker, Download band, About Me, Feedback, the album wall and a Change log.
+- Light and Dark modes arrive for the whole site, with Studio Settings presets — Oktaneia Paper, Ember, Tide and Bloom, plus a Custom preset to come.
+- Photos can carry a caption in every layout: under the frame in Contact, Mosaic and Feature, in the side margin on Editorial.
+- Editorial is reworked around true frame ratios, centred on the page, with optional per-photo story notes in the margin.
+- Studio shortcuts: View in Gallery from the dashboard, the library, or right after publishing.
+- Feedback form with ratings and comments, saved privately in this browser.
 
 [0.1.0] — 2026-09-20 — First PROOF build
-- Local-first shoot archive with a dark Studio and paper-editorial Gallery.
-- Upload shoots by file, folder or drop; EXIF autofill; edit title, category, date, location, client, gear and journal note.
-- Four album layouts: Contact, Mosaic, Feature and Editorial, with cover selection, frame ordering and live preview.
+- The first build: a local-first shoot archive with a dark Studio and a paper-editorial Gallery.
+- Upload shoots by file, folder or drop, with EXIF autofill and room to edit title, category, date, location, client, gear and journal note.
+- Four album layouts — Contact, Mosaic, Feature and Editorial — with cover choice, frame order and a live preview.
 - Full-screen lightbox with keyboard, swipe, idle-hide controls and fullscreen; draft and published states.
-- IndexedDB persistence, sample albums that can be removed and restored, and a durable dirty-form guard.
+- Everything is saved in your browser's IndexedDB; sample albums can be removed and restored, and unfinished edits are guarded before you leave.

@@ -16,7 +16,7 @@ Photographers and videographers who shoot for clients and for themselves. They c
 
 ## Product Purpose
 
-**OKTN** (full name **Oktaneia**) is a local-first shoot archive with two rooms, one theme: a precise **Studio** where a shoot is uploaded, captioned and shaped into an album, and a warm paper-editorial **Gallery** where published albums hang like a photography magazine. The public **showcase landing** wraps both: it explains what the app is, shows a download band with the GitHub repo card, an About Me note, a Feedback area, the live album wall and a Change log parsed from `CHANGELOG.txt`. The site is browse-only — visitors clone the public repo (`github.com/oktaneiastudios/OKTN-STUDIO`) to run the app and keep their own archive; packaged downloads are on the way. It is currently an **early access** build (v0.4.1).
+**OKTN** (full name **Oktaneia**) is a local-first shoot archive with two rooms, one theme: a precise **Studio** where a shoot is uploaded, captioned and shaped into an album, and a warm paper-editorial **Gallery** where published albums hang like a photography magazine. The public **showcase landing** wraps both: it explains what the app is, shows a download band with the GitHub repo card, an About Me note, a Feedback area, the live album wall and a curated Change log parsed from `CHANGELOG.txt` (public milestones only). The site is browse-only — visitors clone the public repo (`github.com/oktaneiastudios/OKTN-STUDIO`) to run the app and keep their own archive; packaged downloads are on the way. It is currently an **early access** build (v0.4.1).
 
 Success means uploading a shoot takes a minute, the finished album feels worth showing, and the showcase looks alive the moment an album is published.
 
@@ -33,7 +33,7 @@ Not an editor and not a client-delivery platform — a personal shoot journal th
 
 ## Capabilities and Constraints
 
-- **Showcase landing (`#/`):** lead hero about what OKTN is ("Shoot. Keep. Show."), acid ticker, Download band with GitHub card and three run steps (repo live; "Get it on GitHub" until a release ZIP URL is set), About Me with three points, Feedback (board starts empty; rating + note + list, stored in-browser unless `feedbackEndpoint` is set, with a pre-filled GitHub issue link for real reports), the published album wall, Change log (runtime-parsed from `CHANGELOG.txt`), CTA band and footer. Sections are reachable from the top bar and via `#/?to=section`.
+- **Showcase landing (`#/`):** lead hero about what OKTN is ("Shoot. Keep. Show."), acid ticker, Download band with GitHub card and three run steps (repo live; "Get it on GitHub" until a release ZIP URL is set), About Me with three points, Feedback (board starts empty; rating + note + list, stored in-browser unless `feedbackEndpoint` is set, with a pre-filled GitHub issue link for real reports), the published album wall, Change log (curated public milestones parsed at runtime from `CHANGELOG.txt`), CTA band and footer. Sections are reachable from the top bar and via `#/?to=section`.
 - **Theming:** one Light / Dark switch site-wide (Gallery top bar, Studio chrome, Studio → Settings) plus colour presets in **Studio → Settings** — Oktaneia Paper (default), Ember, Tide, Bloom — with a Custom preset marked "Soon". Light is the warm Gallery paper look in both rooms; Dark is monochrome. Stored under `oktn-theme`, applied before first paint; switches apply to the whole site and sync across tabs.
 - **Studio dashboard:** real counts (albums, frames, published, drafts), shoot-activity bar chart driven by album shoot dates, category breakdown, recent albums with View in Gallery / Edit / Delete, sample-album restore/remove.
 - **Studio albums (library):** searchable, filterable, sortable library of every album with status, category, frame counts and per-row View in Gallery (published only), Edit and Delete; columns fold progressively on narrower screens and become a fixed three-column phone layout.
@@ -55,7 +55,7 @@ Final name **OKTN**, full form **Oktaneia** — a shoot archive that hangs like 
 - `assets/brand/` — the OKTN **Stacked Poster** logo kit: `oktn-stacked.svg` (outlined Archivo Black "OK" over "TN." with an acid square period tilted −4°), `oktn-stacked-reversed.svg` (paper letters for ink grounds), `oktn-mark.svg` (ink tile mark used in the Gallery top bar, Studio sidebar and favicon), `oktn-logo-sheet.png` (1200×800 reference sheet); `assets/apple-touch-icon.png` is the 180×180 tile mark.
 - `assets/brand/social/` — social profile pictures: full-bleed 1024×1024 and 400×400 PNGs in ink (primary), paper and acid, SVG masters, and `oktn-profile-preview.png` (1200×800 sheet of square, rounded and circle crops from 96px to 20px).
 - `assets/og-cover.png` — 1200×630 early access social preview card (Stacked Poster logo beside a sample photo on paper/acid).
-- `CHANGELOG.txt` — plain-text release history parsed by the landing page (currently at `[0.4.1]` Profile pictures).
+- `CHANGELOG.txt` — plain-text, **curated** release history parsed by the landing page: four visitor-facing milestones (currently at `[0.4.1]` The Stacked Poster, `[0.3.0]` Early access, `[0.2.0]` The Oktaneia showcase, `[0.1.0]` First PROOF build). Internal engineering notes live in the gitignored, local-only `DEVLOG.md`, never in the public log.
 
 ## Product Principles
 

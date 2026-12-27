@@ -1,4 +1,7 @@
 // OKTN — tiny parser for the plain-text CHANGELOG.txt at the repo root.
+// CHANGELOG.txt is PUBLIC: curated, visitor-facing milestones only — no file
+// names, code identifiers, tokens or engineering notes (those go in the
+// gitignored DEVLOG.md). Keep bullets plain text: the site escapes them as-is.
 // Format:
 //   [0.2.0] — 2026-12-26 — The Oktaneia showcase
 //   - Change line
@@ -47,7 +50,7 @@ export async function loadChangelog() {
         version: SITE.version,
         date: SITE.released,
         title: SITE.versionName,
-        items: ['Changelog file could not be loaded — open CHANGELOG.txt in the repo for the full history.'],
+        items: ['Changelog file could not be loaded — open CHANGELOG.txt in the repo for the release notes.'],
       },
     ];
   }

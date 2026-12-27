@@ -33,7 +33,7 @@ Open <http://localhost:4173>. (`PORT=4200 node server.mjs` changes the port; `np
 
 ## What's in the showcase
 
-- **Landing (`#/`)** — hero "SHOOT. KEEP. SHOW." with a plain answer to "what is this?", an acid ticker, Download band ("Take OKTN home.") with the GitHub card and three run steps, About Me ("Built for the shoot after the shoot."), Feedback (starts empty; rating + note, stored in this browser), the Gallery wall, Change log (parsed from `CHANGELOG.txt` at runtime) and a CTA band + footer.
+- **Landing (`#/`)** — hero "SHOOT. KEEP. SHOW." with a plain answer to "what is this?", an acid ticker, Download band ("Take OKTN home.") with the GitHub card and three run steps, About Me ("Built for the shoot after the shoot."), Feedback (starts empty; rating + note, stored in this browser), the Gallery wall, Change log (curated public release notes parsed from `CHANGELOG.txt` at runtime) and a CTA band + footer.
 - **Gallery wall & album pages** — published albums only (the draft "Practice Room" sample stays in Studio). Search, category filters, sort and the URL query stay in sync. Lightbox supports keyboard, swipe, idle-hide chrome and fullscreen.
 - **Studio** — dashboard, library, upload/edit editor and Settings. Seeded with 5 labelled sample albums (39 frames, 4 published + 1 draft); sample albums can be removed and restored from the dashboard.
 - **Captions & stories** — every frame can carry a caption (≤140 chars, shown under the photo in Contact, Mosaic and Feature, and in the side margin on Editorial). An optional longer story (≤420 chars) is printed in the Editorial side margin on desktop and below the photo on mobile. Both fields are always editable in the editor so copy survives layout switches; one-time seed copy is filled from `src/data/seed-albums.js` (`hydrateSeedCopy`, rev-gated).
@@ -63,6 +63,8 @@ Everything editable sits in `src/data/site-config.js`:
 | `SITE.version` | version | `0.4.1`; `SITE.versionName` `'Stacked poster'` — drives ticker, sticker, footer, Change log "Current build" and the fallback entry |
 
 Version strings live in two places that must match: `SITE.version` / `SITE.versionName` in `src/data/site-config.js` and `package.json`; release notes go in `CHANGELOG.txt` (plain text, newest first — format `[x.y.z] — YYYY-MM-DD — title` then `- ` bullets; the landing Change log parses it at runtime).
+
+**`CHANGELOG.txt` is public and curated.** It is the Change log visitors read on the landing page, so only milestones worth showing people go in it — plain, visitor-facing sentences on what changed and why it matters (logo, profile pictures, Light/Dark + presets, layouts, publishing). Leave out file names, token or identifier names, code formatting, QA/contrast fixes and "version bump only" housekeeping; bullets are escaped as plain text, so Markdown backticks would show literally. Internal engineering notes go in `DEVLOG.md`, which is listed in `.gitignore` — keep it local and never commit or deploy it. Before pushing, read `CHANGELOG.txt` top to bottom as if you were a visitor.
 
 ## Deploy to GitHub Pages
 
@@ -138,7 +140,8 @@ assets/
   favicon.svg          tile mark (OKTN, acid period)
   apple-touch-icon.png 180×180 tile mark for iOS home screens
 Ideas/                 original moodboard references (kept untouched)
-CHANGELOG.txt          plain-text release notes (parsed by the landing page)
+CHANGELOG.txt          curated public release notes (parsed by the landing page)
+DEVLOG.md (local only) internal engineering notes — gitignored, never published
 DESIGN.md              design system: tokens, typography, rules
 PRODUCT.md             product truth
 README.md
