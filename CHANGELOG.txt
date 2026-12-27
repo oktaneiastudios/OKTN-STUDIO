@@ -4,6 +4,12 @@ Plain-text release notes. Newest first. One heading per version:
 [version] — YYYY-MM-DD — release name
 Then dash bullets, wrapped lines indented by two spaces.
 
+[0.4.1] — 2026-12-27 — Profile pictures
+- Added a social profile-picture kit in `assets/brand/social/`: full-bleed 1024×1024 PNG masters in three grounds — ink (primary), paper, and acid (ink letters with a paper-filled period) — plus 400×400 quick-upload copies of each, ready for Instagram, X, YouTube, TikTok, GitHub, Discord, Facebook and LinkedIn.
+- Every avatar is 1:1 with no baked-in rounded corners and the Stacked Poster lockup centred so its farthest point (the T's bottom-left corner) sits 44 px inside the inscribed circle at 1024 px; the mark stays legible in circle, rounded-square and square crops from 96 px down to 24 px.
+- Added SVG masters (`oktn-profile-ink.svg`, `oktn-profile-paper.svg`, `oktn-profile-acid.svg`) and a 1200×800 preview sheet (`oktn-profile-preview.png`) showing square, rounded and circle crops at feed sizes.
+- Version bump only: the app UI is unchanged from 0.4.0 apart from the version strings in the ticker, burst sticker, footer and Change log.
+
 [0.4.0] — 2026-12-27 — Stacked poster
 - New logo: the Stacked Poster. The wordmark becomes "OK" stacked over "TN." in Archivo Black outlines with the acid-yellow square period rotated -4°. The period is a real shape on purpose, not a typed full stop (the homepage giant footer wordmark stays plain text for now).
 - Added the brand kit in `assets/brand/`: `oktn-stacked.svg` (ink, transparent background), `oktn-stacked-reversed.svg` (paper letters + ink-stroked acid period for dark grounds), `oktn-mark.svg` (ink tile mark with rounded corners) and `oktn-logo-sheet.png` (1200×800 reference sheet).

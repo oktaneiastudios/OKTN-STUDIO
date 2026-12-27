@@ -5,7 +5,7 @@
 export const SITE = {
   name: 'OKTN',
   fullName: 'Oktaneia',
-  version: '0.4.0',
+  version: '0.4.1',
   versionName: 'Stacked poster',
   released: '2026-12-27',
   tagline: 'A shoot archive that hangs like a magazine.',

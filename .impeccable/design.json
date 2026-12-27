@@ -478,7 +478,7 @@
       "**Do** put `--on-acid` / `--on-em` ink on every acid or accent fill, and `--paper` ink on every `--ink` fill — never reuse `--ink` on an accent.",
       "**Do** keep Light paper on stock `#f2eee4` (or the preset's paper) in both rooms; never use pure `#fff` as a surface.",
       "**Do** keep hard, zero-blur offset shadows and 2px corners in the Gallery; soft 10–14px radii and hairline borders in the Studio.",
-      "**Do** draw the OKTN logo from the outlined Stacked Poster SVGs (`assets/brand/`): \"OK\" stacked over \"TN.\" with the acid square period tilted −4°; use `oktn-stacked-reversed.svg` on ink grounds and `oktn-mark.svg` for small sizes (top bar, Studio sidebar, favicon, app icon) — never retype the mark as live text.",
+      "**Do** draw the OKTN logo from the outlined Stacked Poster SVGs (`assets/brand/`): \"OK\" stacked over \"TN.\" with the acid square period tilted −4°; use `oktn-stacked-reversed.svg` on ink grounds and `oktn-mark.svg` for small sizes (top bar, Studio sidebar, favicon, app icon) — never retype the mark as live text. For social profile pictures use the full-bleed 1:1 exports in `assets/brand/social/` (ink, paper or acid) so the lockup keeps its 44px clearance inside the circle crop; never re-crop the horizontal stacked SVGs into a square.",
       "**Do** reserve accents for action, selection and data: one primary accent element per viewport in the Gallery, accent only on primary actions/state in the Studio.",
       "**Do** render captions close to the photo: below the frame in Contact / Mosaic / Feature, in the side margin on Editorial (with the story), and never crop a photograph to make the grid fit — Editorial uses `object-fit: contain`.",
       "**Do** keep the caption and story fields editable in the editor for every layout so switching layouts never loses copy.",
@@ -497,6 +497,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "6118016aca7c8ec7a038241fc6cce9090b5127a5da35126cba5ca783950e7499"
+    "digest": "c9f44585e3f71ecb0b695573ae36c209528a5a370841dc353fa780fc69d8335a"
   }
 }
