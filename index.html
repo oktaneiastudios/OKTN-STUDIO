@@ -1,27 +1,33 @@
 <!doctype html>
-<html lang="en" data-mode="gallery">
+<!-- OKTN (Oktaneia) — public holding page: the rebuild is underway.
+     Last public build before the major change: v0.4.1 (tag v0.4.1, GitHub Release).
+     The parked early access v0.4.1 app shell is NOT deployed; it is saved in
+     the annotated tag v0.4.1 (and the backups folder). To reopen that app:
+       git show v0.4.1:index.html > index.html
+     See README.md → "Current status: under major change". -->
+<html lang="en" data-mode="gallery" data-theme="light" data-preset="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>OKTN (Oktaneia) — Shoot archive for photographers</title>
-  <meta name="description" content="OKTN (Oktaneia) is a local-first shoot archive for photographers: upload a shoot in the Studio, caption and shape it into an album, and publish it to a paper-editorial Gallery.">
+  <title>OKTN (Oktaneia) — Currently under major change</title>
+  <meta name="description" content="OKTN (Oktaneia) is currently under major change. The early access demo is paused while the rebuild is underway; last public build v0.4.1. Follow the work on GitHub.">
+  <meta name="theme-color" content="#f2eee4">
   <link rel="canonical" href="https://oktaneiastudios.github.io/OKTN-STUDIO/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OKTN (Oktaneia)">
-  <meta property="og:title" content="OKTN (Oktaneia) — Shoot archive for photographers">
-  <meta property="og:description" content="Early access demo: a local-first shoot archive for photographers. Upload a shoot, caption every frame, publish it to a paper-editorial Gallery — free, in your browser.">
+  <meta property="og:title" content="OKTN (Oktaneia) — Currently under major change">
+  <meta property="og:description" content="The early access demo is paused while the rebuild is underway. Last public build v0.4.1. Follow the work on GitHub.">
   <meta property="og:url" content="https://oktaneiastudios.github.io/OKTN-STUDIO/">
-  <meta property="og:image" content="https://oktaneiastudios.github.io/OKTN-STUDIO/assets/og-cover.png">
+  <meta property="og:image" content="https://oktaneiastudios.github.io/OKTN-STUDIO/assets/og-under-change.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="OKTN (Oktaneia) early access — the stacked OKTN poster logo (OK over TN.) beside a sample photo card.">
+  <meta property="og:image:alt" content="OKTN (Oktaneia) notice: the stacked OKTN poster logo, “Under major change.” and a “Being rebuilt. Reopening soon.” card on warm paper in black and acid yellow.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OKTN (Oktaneia) — Shoot archive for photographers">
-  <meta name="twitter:description" content="Early access demo: a local-first shoot archive for photographers. Shoot. Keep. Show.">
-  <meta name="twitter:image" content="https://oktaneiastudios.github.io/OKTN-STUDIO/assets/og-cover.png">
-  <meta name="theme-color" content="#f2eee4">
+  <meta name="twitter:title" content="OKTN (Oktaneia) — Currently under major change">
+  <meta name="twitter:description" content="The early access demo is paused while the rebuild is underway. Last public build v0.4.1. Follow the work on GitHub.">
+  <meta name="twitter:image" content="https://oktaneiastudios.github.io/OKTN-STUDIO/assets/og-under-change.png">
   <script>
-    // Apply the saved theme before first paint so neither room flashes the wrong palette.
+    // Boot the saved theme (mode + preset) before first paint; same storage key as the app.
     try {
       var t = JSON.parse(localStorage.getItem('oktn-theme') || 'null') || {};
       var d = document.documentElement;
@@ -35,17 +41,153 @@
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/gallery.css">
-  <link rel="stylesheet" href="styles/showcase.css">
-  <link rel="stylesheet" href="styles/studio.css">
+  <link rel="stylesheet" href="styles/holding.css">
 </head>
-<body>
+<body class="hold-body">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="app"></div>
-  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+  <header class="hold-head">
+    <a class="hold-brand" href="#main" aria-label="OKTN (Oktaneia) — currently under major change">
+      <img class="hold-brand__mark" src="assets/brand/oktn-mark.svg" width="34" height="34" alt="">
+    </a>
+    <span class="hold-head__status"><i aria-hidden="true"></i>Changes underway</span>
+    <span class="hold-head__meta">Oktaneia · Shoot archive</span>
+    <button type="button" class="hold-mode" id="hold-mode" aria-pressed="false" aria-label="Switch to dark mode">
+      <span class="hold-mode__ico hold-mode__ico--sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+      <span class="hold-mode__ico hold-mode__ico--moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></svg></span>
+      <span class="hold-mode__label" id="hold-mode-label">Light</span>
+    </button>
+  </header>
+
+  <div class="ticker hold-ticker" aria-hidden="true">
+    <div class="hold-ticker__track">
+      <div class="hold-ticker__group">
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>Currently under major change</span></span>
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>OKTN rebuild in progress</span></span>
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>Early access demo closed for now</span></span>
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>Thank you for the feedback</span></span>
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>Last public build — v0.4.1</span></span>
+      </div>
+      <div class="hold-ticker__group">
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>Currently under major change</span></span>
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>OKTN rebuild in progress</span></span>
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>Early access demo closed for now</span></span>
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>Thank you for the feedback</span></span>
+        <span class="hold-ticker__item"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0Z" fill="currentColor"/></svg><span>Last public build — v0.4.1</span></span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="hold-main">
+    <section class="hold-hero" aria-labelledby="hold-title">
+      <div class="hold-hero__title">
+        <p class="hold-kicker"><span>(01)</span><span>—</span><span>Notice</span><span class="hold-kicker__tag">Early access demo paused</span></p>
+        <h1 id="hold-title">
+          <span>Under</span>
+          <span>major</span>
+          <span><em>change</em></span>
+        </h1>
+        <div class="hold-burst" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false"><path d="M50,0L57.61,11.75L69.13,3.81L71.67,17.57L85.36,14.64L82.43,28.33L96.19,30.87L89.25,42.39L100,50L88.25,57.61L96.19,69.13L82.43,71.67L85.36,85.36L71.67,82.43L69.13,96.19L57.61,88.25L50,100L42.39,88.25L30.87,96.19L28.33,82.43L14.64,85.36L17.57,71.67L3.81,69.13L11.75,57.61L0,50L11.75,42.39L3.81,30.87L17.57,28.33L14.64,14.64L28.33,17.57L30.87,3.81L42.39,11.75Z"/></svg>
+          <span class="hold-burst__text">Work<br>in<br>progress</span>
+        </div>
+      </div>
+      <div class="hold-hero__aside">
+        <p class="hold-label"><span>(02)</span><span>—</span><span>What this means</span></p>
+        <p class="hold-lede">OKTN — Oktaneia is being reworked. The early access demo and the Gallery wall are paused while the rebuild is underway.</p>
+        <p class="hold-body-copy">Thank you for all the feedback so far. The last public build, v0.4.1, is saved as a GitHub Release while the next version takes shape.</p>
+        <div class="hold-actions">
+          <a class="hold-btn hold-btn--ink" href="https://github.com/oktaneiastudios/OKTN-STUDIO">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 21v-3.1c0-.9-.1-1.3-.5-1.7 2.8-.3 5.5-1.4 5.5-6.2a4.8 4.8 0 0 0-1.3-3.4 4.5 4.5 0 0 0-.1-3.3s-1-.4-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.9 5.6 3.3 5.6 3.3a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 10c0 4.8 2.7 5.9 5.5 6.2-.4.4-.5.9-.5 1.6V21"/></svg>
+            <span>Follow the rebuild on GitHub</span>
+            <svg class="hold-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="hold-link" href="https://github.com/oktaneiastudios/OKTN-STUDIO/releases/tag/v0.4.1">Last public build — v0.4.1, 27 Dec 2026 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hold-band" aria-labelledby="hold-what-title">
+      <div class="hold-band__head">
+        <div>
+          <p class="hold-label hold-label--inv"><span>(03)</span><span>—</span><span>On the bench</span></p>
+          <h2 id="hold-what-title">Being rebuilt <em>now.</em></h2>
+        </div>
+        <p class="hold-stamp">Last public build <strong>v0.4.1</strong><span>27 Dec 2026 · Stacked poster</span></p>
+      </div>
+      <ol class="hold-steps">
+        <li>
+          <span class="hold-steps__num">01</span>
+          <h3>Demo closed</h3>
+          <p>The early access Studio, sample albums, album pages and lightbox are switched off while the rework lands.</p>
+        </li>
+        <li>
+          <span class="hold-steps__num">02</span>
+          <h3>Feedback in hand</h3>
+          <p>Your notes from the early access demo are in. They are shaping the next version.</p>
+        </li>
+        <li>
+          <span class="hold-steps__num">03</span>
+          <h3>Back soon</h3>
+          <p>This page updates when the overhaul is ready. The v0.4.1 snapshot stays on GitHub Releases.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="hold-old" id="hold-old" hidden aria-live="polite">
+      <p class="hold-label"><span>(04)</span><span>—</span><span>Old link</span></p>
+      <p class="hold-old__msg">That page is part of the paused early access demo — it reopens with the rework.</p>
+    </section>
+  </main>
+
+  <footer class="hold-foot">
+    <span>© 2026 OKTN — Oktaneia · shoot archive</span>
+    <span class="hold-foot__mid">Currently under major change</span>
+    <a href="https://github.com/oktaneiastudios/OKTN-STUDIO">github.com/oktaneiastudios/OKTN-STUDIO</a>
+  </footer>
+
   <noscript>
-    <div class="noscript">OKTN (Oktaneia) needs JavaScript to run. Please enable it and reload this page.</div>
+    <div class="hold-noscript">OKTN (Oktaneia) is currently under major change — the early access demo is paused while the rebuild is underway. The last public build is v0.4.1 on GitHub: github.com/oktaneiastudios/OKTN-STUDIO/releases/tag/v0.4.1</div>
   </noscript>
-  <script type="module" src="src/main.js"></script>
+
+  <script>
+    (function () {
+      var KEY = 'oktn-theme';
+      var PRESETS = ['paper', 'ember', 'tide', 'bloom'];
+      var root = document.documentElement;
+      function read() {
+        try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; }
+      }
+      function write(state) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+      function paint() {
+        var dark = root.dataset.theme === 'dark';
+        var btn = document.getElementById('hold-mode');
+        var label = document.getElementById('hold-mode-label');
+        var next = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        if (label) label.textContent = dark ? 'Dark' : 'Light';
+        if (btn) { btn.setAttribute('aria-label', next); btn.title = next; btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); }
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', dark ? '#111210' : '#f2eee4');
+      }
+      function toggle() {
+        var cur = read();
+        var preset = PRESETS.indexOf(cur.preset) >= 0 ? cur.preset : 'paper';
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        root.dataset.preset = preset;
+        write({ mode: next, preset: preset });
+        paint();
+      }
+      var btn = document.getElementById('hold-mode');
+      if (btn) btn.addEventListener('click', toggle);
+      paint();
+      // Old early access deep links (albums, Studio, feedback) are paused; say so.
+      var hash = location.hash || '';
+      if (hash && hash !== '#' && hash !== '#/' && hash.indexOf('#main') !== 0) {
+        var note = document.getElementById('hold-old');
+        if (note) { note.hidden = false; note.scrollIntoView({ block: 'nearest' }); }
+      }
+    })();
+  </script>
 </body>
 </html>

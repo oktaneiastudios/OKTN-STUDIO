@@ -1,9 +1,15 @@
 OKTN (Oktaneia) — Change log
 ============================
-Public release notes shown on the landing page — milestones only.
-Newest first. One heading per release:
+Public release notes — curated milestones only. Newest first.
+One heading per release:
 [version] — YYYY-MM-DD — release name
 Then dash bullets, wrapped lines indented by two spaces.
+
+Status — 2026-12-27 — Under major change
+OKTN is being rebuilt. The early access demo is paused while the next version takes
+shape — thank you for the feedback. The last public build, v0.4.1 The Stacked Poster,
+is saved on GitHub Releases: github.com/oktaneiastudios/OKTN-STUDIO/releases/tag/v0.4.1
+The entries below are the milestones from the early access builds.
 
 [0.4.1] — 2026-12-27 — The Stacked Poster
 - A new logo: OKTN signs itself as a stacked poster — "OK" stacked over "TN." in Archivo Black, closed by an acid-yellow square period set a few degrees off level.

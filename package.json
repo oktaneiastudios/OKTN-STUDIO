@@ -2,7 +2,7 @@
   "name": "oktn",
   "version": "0.4.1",
   "private": true,
-  "description": "OKTN (Oktaneia) — a local-first shoot archive for photographers: Studio workspace + paper-editorial Gallery showcase.",
+  "description": "OKTN (Oktaneia) — a local-first shoot archive for photographers: Studio workspace + paper-editorial Gallery showcase (public site currently serving the 'under major change' holding page).",
   "type": "module",
   "scripts": {
     "start": "node server.mjs"
