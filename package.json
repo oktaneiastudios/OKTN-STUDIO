@@ -1,6 +1,6 @@
 {
   "name": "oktn",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "OKTN (Oktaneia) — a local-first shoot archive for photographers: Studio workspace + paper-editorial Gallery showcase.",
   "type": "module",

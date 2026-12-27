@@ -13,7 +13,7 @@ export function studioSidebar(active = 'dashboard') {
   return `
   <aside class="s-side" id="s-side" aria-label="Studio navigation">
     <a class="s-brand" href="#/" aria-label="${SITE.name} — open the gallery">
-      <span class="s-brand__mark" aria-hidden="true">O</span>
+      <img class="s-brand__mark" src="assets/brand/oktn-mark.svg" width="34" height="34" alt="">
       <span class="s-brand__txt"><strong>${SITE.name}</strong><small>Studio</small></span>
     </a>
     <nav class="s-nav" aria-label="Studio sections">

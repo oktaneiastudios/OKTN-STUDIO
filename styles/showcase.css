@@ -1247,8 +1247,9 @@
     height: 56px;
     padding: 0 var(--gutter);
   }
-  .brand {
-    font-size: 20px;
+  .brand__mark {
+    width: 30px;
+    height: 30px;
   }
   .site-head__right {
     margin-left: auto;

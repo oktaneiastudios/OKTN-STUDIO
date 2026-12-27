@@ -4,6 +4,13 @@ Plain-text release notes. Newest first. One heading per version:
 [version] — YYYY-MM-DD — release name
 Then dash bullets, wrapped lines indented by two spaces.
 
+[0.4.0] — 2026-12-27 — Stacked poster
+- New logo: the Stacked Poster. The wordmark becomes "OK" stacked over "TN." in Archivo Black outlines with the acid-yellow square period rotated -4°. The period is a real shape on purpose, not a typed full stop (the homepage giant footer wordmark stays plain text for now).
+- Added the brand kit in `assets/brand/`: `oktn-stacked.svg` (ink, transparent background), `oktn-stacked-reversed.svg` (paper letters + ink-stroked acid period for dark grounds), `oktn-mark.svg` (ink tile mark with rounded corners) and `oktn-logo-sheet.png` (1200×800 reference sheet).
+- New favicon and 180×180 `assets/apple-touch-icon.png` share the tile mark. The Gallery top bar now shows the mark instead of the plain text wordmark, and the Studio sidebar replaces its "O" chip with the mark.
+- Redrew the 1200×630 social preview card around the stacked logo and updated its alt text.
+- Removed the unused Studio brand mark tokens (`--s-brand-mark-bg`, `--s-brand-shadow`, `--s-brand-inset`).
+
 [0.3.0] — 2026-12-26 — Early access
 - Published the early access web demo on GitHub Pages (repo `oktaneiastudios/OKTN-STUDIO`, site `oktaneiastudios.github.io/OKTN-STUDIO`).
 - Wired the GitHub URL in `site-config.js`: the Download band's GitHub card and footer link to the live repo, and the download button reads "Get it on GitHub" until a packaged release ZIP is uploaded (set `SITE.downloadUrl` to switch it to a direct "Download the app").

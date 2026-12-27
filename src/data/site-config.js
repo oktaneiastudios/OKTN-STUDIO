@@ -5,9 +5,9 @@
 export const SITE = {
   name: 'OKTN',
   fullName: 'Oktaneia',
-  version: '0.3.0',
-  versionName: 'Early access',
-  released: '2026-12-26',
+  version: '0.4.0',
+  versionName: 'Stacked poster',
+  released: '2026-12-27',
   tagline: 'A shoot archive that hangs like a magazine.',
   description:
     'OKTN (Oktaneia) is a local-first shoot archive for photographers: upload a shoot, shape it into an album, publish it to a paper-editorial Gallery.',

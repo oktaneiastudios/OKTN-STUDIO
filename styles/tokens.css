@@ -141,9 +141,6 @@
   --s-shadow-lg: 0 24px 60px -24px rgba(14, 14, 12, 0.35);
   --s-drawer-shadow: 18px 0 46px rgba(14, 14, 12, 0.24);
   --s-seg-shadow: 0 1px 2px rgba(14, 14, 12, 0.12);
-  --s-brand-mark-bg: linear-gradient(160deg, var(--acid-soft), var(--acid-2));
-  --s-brand-shadow: 0 4px 12px -5px rgba(14, 14, 12, 0.35);
-  --s-brand-inset: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   --s-primary-border: var(--ink);
   --s-primary-shadow: 3px 3px 0 var(--ink);
   --s-primary-shadow-hover: 4px 4px 0 var(--ink);
@@ -307,9 +304,6 @@
   --s-shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.62);
   --s-drawer-shadow: 24px 0 60px rgba(0, 0, 0, 0.55);
   --s-seg-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  --s-brand-mark-bg: var(--em);
-  --s-brand-shadow: 0 6px 18px -6px rgba(255, 255, 255, 0.16);
-  --s-brand-inset: inset 0 1px 0 rgba(255, 255, 255, 0.4);
   --s-primary-border: transparent;
   --s-primary-shadow: 0 10px 24px -12px rgba(255, 255, 255, 0.28);
   --s-primary-shadow-hover: 0 12px 28px -12px rgba(255, 255, 255, 0.42);

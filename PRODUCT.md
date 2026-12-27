@@ -16,7 +16,7 @@ Photographers and videographers who shoot for clients and for themselves. They c
 
 ## Product Purpose
 
-**OKTN** (full name **Oktaneia**) is a local-first shoot archive with two rooms, one theme: a precise **Studio** where a shoot is uploaded, captioned and shaped into an album, and a warm paper-editorial **Gallery** where published albums hang like a photography magazine. The public **showcase landing** wraps both: it explains what the app is, shows a download band with the GitHub repo card, an About Me note, a Feedback area, the live album wall and a Change log parsed from `CHANGELOG.txt`. The site is browse-only — visitors clone the public repo (`github.com/oktaneiastudios/OKTN-STUDIO`) to run the app and keep their own archive; packaged downloads are on the way. It is currently an **early access** build (v0.3.0).
+**OKTN** (full name **Oktaneia**) is a local-first shoot archive with two rooms, one theme: a precise **Studio** where a shoot is uploaded, captioned and shaped into an album, and a warm paper-editorial **Gallery** where published albums hang like a photography magazine. The public **showcase landing** wraps both: it explains what the app is, shows a download band with the GitHub repo card, an About Me note, a Feedback area, the live album wall and a Change log parsed from `CHANGELOG.txt`. The site is browse-only — visitors clone the public repo (`github.com/oktaneiastudios/OKTN-STUDIO`) to run the app and keep their own archive; packaged downloads are on the way. It is currently an **early access** build (v0.4.0).
 
 Success means uploading a shoot takes a minute, the finished album feels worth showing, and the showcase looks alive the moment an album is published.
 
@@ -44,7 +44,7 @@ Not an editor and not a client-delivery platform — a personal shoot journal th
 
 ## Brand Commitments
 
-Final name **OKTN**, full form **Oktaneia** — a shoot archive that hangs like a magazine. Voice: terse, warm, photographic — labels in small mono capitals, sentences that sound like a photographer talking. Visual direction evolved from the user's Ideas moodboard into one themable system: Gallery = warm paper, ink and acid-yellow neo-brutalist editorial; Studio = the same paper language in Light, monochrome dark charcoal in Dark, with em/acid used only for action and state. Hero line "SHOOT. KEEP. SHOW."; display type Archivo Black, UI Archivo, labels DM Mono.
+Final name **OKTN**, full form **Oktaneia** — a shoot archive that hangs like a magazine. Voice: terse, warm, photographic — labels in small mono capitals, sentences that sound like a photographer talking. Brand mark: the **Stacked Poster** logo — "OK" stacked over "TN." in Archivo Black outlines with an acid-yellow square period tilted −4°, shipped as SVGs in `assets/brand/` alongside an ink tile mark for favicon / app icon / top bar. Visual direction evolved from the user's Ideas moodboard into one themable system: Gallery = warm paper, ink and acid-yellow neo-brutalist editorial; Studio = the same paper language in Light, monochrome dark charcoal in Dark, with em/acid used only for action and state. Hero line "SHOOT. KEEP. SHOW."; display type Archivo Black, UI Archivo, labels DM Mono.
 
 ## Evidence on Hand
 
@@ -52,8 +52,9 @@ Final name **OKTN**, full form **Oktaneia** — a shoot archive that hangs like 
 - `assets/seed/` — 39 locally hosted sample photographs (800 / 1600 px, 78 files) from Lorem Picsum (Unsplash authors), used only as labelled sample data.
 - `assets/fonts/` — self-hosted Archivo Black, Archivo (variable) and DM Mono (OFL).
 - `src/data/seed-albums.js` — five sample albums with realistic captions/stories; `src/data/site-config.js` — editable copy, the live GitHub URL and remaining optional link fields.
-- `assets/og-cover.png` — 1200×630 early access social preview card (paper/acid poster with sample photo).
-- `CHANGELOG.txt` — plain-text release history parsed by the landing page (currently at `[0.3.0]` Early access).
+- `assets/brand/` — the OKTN **Stacked Poster** logo kit: `oktn-stacked.svg` (outlined Archivo Black "OK" over "TN." with an acid square period tilted −4°), `oktn-stacked-reversed.svg` (paper letters for ink grounds), `oktn-mark.svg` (ink tile mark used in the Gallery top bar, Studio sidebar and favicon), `oktn-logo-sheet.png` (1200×800 reference sheet); `assets/apple-touch-icon.png` is the 180×180 tile mark.
+- `assets/og-cover.png` — 1200×630 early access social preview card (Stacked Poster logo beside a sample photo on paper/acid).
+- `CHANGELOG.txt` — plain-text release history parsed by the landing page (currently at `[0.4.0]` Stacked poster).
 
 ## Product Principles
 

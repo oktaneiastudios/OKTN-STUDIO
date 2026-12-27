@@ -74,7 +74,7 @@ export function galleryHead(active = 'gallery', activeTo = '') {
   return `
   <header class="site-head site-head--${active === 'album' ? 'album' : 'gallery'}" id="site-head">
     <a class="brand" href="#/" data-jump="top" aria-label="${SITE.name} (${SITE.fullName}) — home">
-      <span>${SITE.name}</span><span class="brand__dot" aria-hidden="true"></span>
+      <img class="brand__mark" src="assets/brand/oktn-mark.svg" width="34" height="34" alt="">
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       ${NAV_ITEMS.map(link).join('')}

@@ -44,17 +44,15 @@
 }
 .s-brand__mark {
   flex: none;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  background: var(--s-brand-mark-bg);
-  color: var(--on-em);
-  font-family: var(--f-display);
-  font-size: 18px;
-  line-height: 1;
-  box-shadow: var(--s-brand-shadow), var(--s-brand-inset);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--s-line);
+  transition: transform var(--t-fast) var(--ease-spring);
+}
+.s-brand:hover .s-brand__mark {
+  transform: rotate(-4deg) scale(1.05);
 }
 .s-brand__txt {
   display: flex;

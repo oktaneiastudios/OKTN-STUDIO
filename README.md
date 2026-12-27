@@ -2,7 +2,7 @@
 
 OKTN (full name **Oktaneia**) is a local-first shoot archive for photographers, wrapped in a static showcase site you can host on GitHub Pages. Upload a shoot in the **Studio**, caption every frame, shape the set into an album, publish it, and it hangs on the warm paper-editorial **Gallery** — ready to present full-screen.
 
-**Status: early access (v0.3.0).** Live demo: <https://oktaneiastudios.github.io/OKTN-STUDIO/> — source: <https://github.com/oktaneiastudios/OKTN-STUDIO>.
+**Status: early access (v0.4.0).** Live demo: <https://oktaneiastudios.github.io/OKTN-STUDIO/> — source: <https://github.com/oktaneiastudios/OKTN-STUDIO>. The brand mark is the **Stacked Poster** — ink `OK` stacked over `TN.` with a rotated acid square period — with the outlined kit in `assets/brand/` (reference sheet: `assets/brand/oktn-logo-sheet.png`).
 
 This repository is the **browse-only demo and showcase**: the landing page explains the app, the Gallery wall and album pages are live in your browser, and the Download band points to the GitHub repo (a packaged download is on the way). To actually archive your own shoots, clone the repo and run it locally — nothing leaves your machine.
 
@@ -60,7 +60,7 @@ Everything editable sits in `src/data/site-config.js`:
 | `SITE` | `contactEmail` | `''` → optional mailto fallback |
 | `SITE` | `githubLabel`, `githubNote` | `'github.com/oktaneiastudios/OKTN-STUDIO'`, `''` — display text used when `githubUrl` is empty |
 | `ABOUT`, `DOWNLOAD`, `FEEDBACK_INTRO` | copy | Early access demo copy; edit freely |
-| `SITE.version` | version | `0.3.0`; `SITE.versionName` `'Early access'` — drives ticker, sticker, footer, Change log "Current build" and the fallback entry |
+| `SITE.version` | version | `0.4.0`; `SITE.versionName` `'Stacked poster'` — drives ticker, sticker, footer, Change log "Current build" and the fallback entry |
 
 Version strings live in two places that must match: `SITE.version` / `SITE.versionName` in `src/data/site-config.js` and `package.json`; release notes go in `CHANGELOG.txt` (plain text, newest first — format `[x.y.z] — YYYY-MM-DD — title` then `- ` bullets; the landing Change log parses it at runtime).
 
@@ -73,7 +73,7 @@ The repo is already a static site — no build command, no base path config, onl
    ```powershell
    git init -b main
    git add -A
-   git commit -m "OKTN early access web demo (v0.3.0)"
+   git commit -m "OKTN early access web demo (v0.4.0)"
    git remote add origin https://github.com/oktaneiastudios/OKTN-STUDIO.git
    git push -u origin main
    ```
@@ -82,11 +82,12 @@ The repo is already a static site — no build command, no base path config, onl
 5. When the first packaged release is ready, upload a ZIP under GitHub Releases and paste its URL into `SITE.downloadUrl`; later fill `SITE.feedbackEndpoint` / `contactEmail` if wanted. `githubUrl` is already live.
 6. If you rename the repo or move to a custom domain, update `SITE.githubUrl`, `SITE.githubLabel` and the canonical / `og:url` / `og:image` / `twitter:image` URLs in `index.html`.
 
-`server.mjs` is only a convenience preview server; GitHub Pages serves the same files with its own MIME types. The app works over HTTPS and from a subpath. Social previews read `assets/og-cover.png` (1200×630, rendered from the paper/acid poster look). Preview a deploy locally with `node server.mjs` and open <http://localhost:4173/#/?to=feedback> to check the landing sections.
+`server.mjs` is only a convenience preview server; GitHub Pages serves the same files with its own MIME types. The app works over HTTPS and from a subpath. Social previews read `assets/og-cover.png` (1200×630, rendered around the Stacked Poster logo on paper/acid). Preview a deploy locally with `node server.mjs` and open <http://localhost:4173/#/?to=feedback> to check the landing sections.
 
 ### Early access extras
 
 - **`LICENSE`** — MIT (© 2026 OKTN / Oktaneia). Update the copyright holder if you use a company entity.
+- **Logo kit** — `assets/brand/`: `oktn-stacked.svg` (primary: ink letters, acid period with 1.5px ink stroke, transparent ground), `oktn-stacked-reversed.svg` (paper letters + ink-stroked acid period for dark grounds), `oktn-mark.svg` (ink tile mark), `oktn-logo-sheet.png` (1200×800 reference sheet). Every letter is an Archivo Black outline (OFL), so the SVGs need no webfont and never reflow. `assets/favicon.svg` and `assets/apple-touch-icon.png` use the tile mark; the Gallery top bar and Studio sidebar show it at 34px (30px on phones). If you edit the logo, export the two stacked SVGs with the pad built in (viewBox `0 0 1836 1660`, 80-unit margin) and keep the period rotated −4°.
 - **Feedback** — no seeded quotes: the board shows "No feedback yet." and an empty summary until someone posts. Each entry stays in that browser's IndexedDB and can be removed by its author. The GitHub issue link is generated from `SITE.githubUrl` (delete the helper `repoIssuesUrl` in `src/views/gallery.js` if you'd rather not collect feedback via issues).
 - **Samples** — five sample albums (39 frames; 4 published + 1 draft) stay on to demo layouts, captions/stories and theming; they are marked as samples in Studio and can be removed/restored from the dashboard.
 
@@ -128,10 +129,12 @@ src/
     editor.js          new shoot / edit album + live preview
     settings.js        Studio → Settings
 assets/
+  brand/               OKTN logo kit: stacked poster (ink + reversed), tile mark, logo sheet
   seed/                78 sample photographs (800 / 1600 px)
   fonts/               Archivo Black, Archivo variable, DM Mono
-  og-cover.png         1200×630 link-preview card (paper/acid poster)
-  favicon.svg
+  og-cover.png         1200×630 link-preview card (Stacked Poster logo + sample photo)
+  favicon.svg          tile mark (OKTN, acid period)
+  apple-touch-icon.png 180×180 tile mark for iOS home screens
 Ideas/                 original moodboard references (kept untouched)
 CHANGELOG.txt          plain-text release notes (parsed by the landing page)
 DESIGN.md              design system: tokens, typography, rules
