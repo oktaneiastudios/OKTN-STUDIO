@@ -1,4 +1,5 @@
-// OKTN — tiny zero-dependency static server for local development & preview.
+// OKTN STUDIO (Oktaneia) — tiny zero-dependency static server for previewing the website.
+// The working app lives in the separate OKTN-GALLERY repository.
 // Usage: node server.mjs   (PORT=4173 by default)
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -65,5 +66,5 @@ server.on('error', (err) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`\n  OKTN (Oktaneia) — shoot archive showcase\n  Gallery  http://localhost:${PORT}/\n  Studio   http://localhost:${PORT}/#/studio\n`);
+  console.log(`\n  OKTN STUDIO (Oktaneia) — website (holding page while the rebuild is underway)\n  Site   http://localhost:${PORT}/\n  App    https://github.com/oktaneiastudios/OKTN-GALLERY\n`);
 });

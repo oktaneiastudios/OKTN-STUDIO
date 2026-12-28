@@ -1,14 +1,46 @@
-# OKTN (Oktaneia) — shoot archive & showcase
+# OKTN STUDIO — the OKTN (Oktaneia) website
 
-OKTN (full name **Oktaneia**) is a local-first shoot archive for photographers, wrapped in a static showcase site you can host on GitHub Pages. Upload a shoot in the **Studio**, caption every frame, shape the set into an album, publish it, and it hangs on the warm paper-editorial **Gallery** — ready to present full-screen.
+The public, **web-only** website for **OKTN** (full name **Oktaneia**) — a local-first shoot archive app for photographers. This repository holds the showcase site, the brand kit, the public change log and the docs. It does not hold the working app.
 
-**Status: under major change.** Public site: <https://oktaneiastudios.github.io/OKTN-STUDIO/> — currently a **holding notice** saying OKTN is under major change while the early access demo is paused for the rebuild. Source: <https://github.com/oktaneiastudios/OKTN-STUDIO>. **Last public build: v0.4.1 "Stacked poster"** (27 Dec 2026), saved as annotated tag `v0.4.1`, a GitHub Release, and in the local backups folder (`E:\Arcode\AppBuild\_backups\`, outside the repo). The brand mark is the **Stacked Poster** — ink `OK` stacked over `TN.` with a rotated acid square period — with the outlined kit in `assets/brand/` (reference sheet: `assets/brand/oktn-logo-sheet.png`). Ready-to-upload social profile pictures live in `assets/brand/social/` (1024×1024 & 400×400 PNGs in ink, paper and acid).
+- **Live site:** <https://oktaneiastudios.github.io/OKTN-STUDIO/> — currently an **"under major change" holding page** while the site is rebuilt.
+- **The app:** [oktaneiastudios/OKTN-GALLERY](https://github.com/oktaneiastudios/OKTN-GALLERY) — separate repository with the Studio + Gallery source, sample albums, release downloads and its own `v0.4.1` tag/release (`OKTN-GALLERY-v0.4.1.zip`).
+- **Last app build:** v0.4.1 "Stacked poster" (27 Dec 2026), shipped from OKTN GALLERY: <https://github.com/oktaneiastudios/OKTN-GALLERY/releases/tag/v0.4.1>.
 
-This repository is currently **the holding page** (`index.html`): it says OKTN is under major change, thanks testers for the early access feedback, links to GitHub and the v0.4.1 release, follows the saved Light/Dark mode and colour preset (with its own Light/Dark switch), and shows an "old link" note for parked deep links (`#/studio`, `#/album/…`). The early access app — Studio, Gallery wall, album pages, lightbox, Feedback form and Change log — is **not reachable** from the public site while the rebuild is underway. Its code is still in this tree; the v0.4.1 shell lives in tag `v0.4.1` (`git show v0.4.1:index.html`).
+Two repositories, one voice: **OKTN STUDIO** = the poster (website, brand kit, change log, docs); **OKTN GALLERY** = the rooms (the working app and its releases). Zero build step, zero dependencies: plain static files, hand-written CSS and (in the rebuild) native ES modules, previewed with `node server.mjs` on port 4173 and hosted as-is on GitHub Pages.
 
-**Early access notes (paused app, kept for the rebuild):** the five sample albums stay so every layout and theme can be tried; the feedback board has **no seeded entries** — it starts empty with "No feedback yet." What a visitor posted there was saved in their browser only, and real feedback went through a pre-filled GitHub issue. To actually archive your own shoots, clone the repo, restore the app shell from tag `v0.4.1` (see "Backup & rollback") and run it locally — nothing leaves your machine.
+## Current status: under major change
 
-Zero build step. Zero dependencies. Plain ES modules, hand-written CSS, self-hosted fonts.
+The live `index.html` is a standalone **holding page** loading only `styles/tokens.css`, `styles/base.css` and `styles/holding.css` — no app modules.
+
+- Status top bar: OKTN tile mark, "Changes underway" pill, "Oktaneia · Shoot archive", saved-theme Light/Dark switch.
+- Acid ticker, then the "UNDER MAJOR CHANGE." hero with the acid square period and the "Work in progress" burst.
+- "What this means" copy, GitHub button and the "Last public app build — v0.4.1" link to the OKTN GALLERY release.
+- Inverse "Being rebuilt now." band (Demo closed / Feedback in hand / Back soon).
+- An "Old link" strip for parked deep links (`#/studio`, `#/album/…`) explaining that the Studio app moved to OKTN GALLERY.
+- Footer and a `<noscript>` fallback.
+
+The holding page honours the saved `oktn-theme` (mode + preset) with its own Light/Dark switch. No feedback form, no uploads, no sample albums and no app code remain in this repository.
+
+## What lives where
+
+| In this repo (OKTN STUDIO — web only) | In OKTN GALLERY (the app repo) |
+| --- | --- |
+| `index.html` holding page, `styles/holding.css` | `src/` (router, store, Studio, Gallery, album, editor, settings) |
+| `styles/tokens.css`, `styles/base.css` | `styles/gallery.css`, `showcase.css`, `studio.css` |
+| `assets/fonts/`, `assets/brand/` (logo kit + social PNGs), favicon + app icon, `assets/og-under-change.png` | `assets/seed/` (78 sample photographs), a copy of fonts and the two stacked logo marks |
+| `CHANGELOG.txt`, `Ideas/`, docs, `.impeccable/` | Tag + Release `v0.4.1` with `OKTN-GALLERY-v0.4.1.zip` (+ fonts, marks, README) |
+
+Moved out of this working tree on 2026-12-28: `src/`, `styles/gallery.css`, `styles/showcase.css`, `styles/studio.css`, `assets/seed/` (all preserved in this repo's `v0.4.1` tag and in OKTN GALLERY).
+
+## The rebuild (planned — not built yet)
+
+Per the locked roadmap, the website becomes a one-page showcase landing plus a separate download page, in OKTN's paper / ink / acid language, zero dependencies:
+
+1. **`index.html` (landing)** — session-once intro (ink stage, counter tied to real font loading, mark lands in the nav, curtain lifts, stagger-in; skippable, reduced-motion safe); hero whose big OKTN poster letters react to mouse hover; velocity-reactive acid ticker; plain-words "What is OKTN Studio" section with scroll-lit copy and three short numbered cards; **pinned horizontal showcase rail** driven by scroll (native swipe on phones) using the founder's own photographs; **OKTN founder** section with a heavy-grain, high-contrast portrait; download band; giant footer wordmark reacting to scroll velocity.
+2. **`download.html`** — separate download page (own title / URL / preview card): what's inside, requirements, run steps, big Download button. Until a packaged app ZIP is published the button points at the OKTN GALLERY repository ("hook later"); afterwards it swaps to the release asset without a redesign.
+3. **No demo on the web** — no public Studio entry, no upload test area, no sample album wall, no feedback form. The showcase shows only the founder's own photos; during local development, clearly marked stock placeholders at final aspect ratios stand in until the founder's Drive link arrives and they never ship.
+
+Still open before building: hero reaction prototype pick (Archivo Black geometry vs variable Archivo axes under the pointer), founder portrait treatment once the real photo lands, the real showcase photos, and the rebuild's version number.
 
 ## Run it
 
@@ -16,147 +48,105 @@ Zero build step. Zero dependencies. Plain ES modules, hand-written CSS, self-hos
 node server.mjs
 ```
 
-Open <http://localhost:4173> to preview the holding page. (`PORT=4200 node server.mjs` changes the port; `npm start` runs the same script.) The tiny static server is only for local preview — the site is plain files and works from any static host. To preview the paused app instead, restore it first (see "Backup & rollback").
+Open <http://localhost:4173> to preview the holding page (`PORT=4200 node server.mjs` changes the port; `npm start` runs the same script). The tiny static server is only for local preview — the site is plain files and works from any static host.
 
 ## Routes
 
-`index.html` is the **holding page** at the site root (`/`): status top bar with the tile mark and Light/Dark switch, acid ticker, "Under major change" hero with the "Work in progress" burst, "What this means" copy + GitHub button + "Last public build — v0.4.1" release link, "Being rebuilt now." band (Demo closed / Feedback in hand / Back soon, last public build v0.4.1), an "Old link" strip for parked deep links, and the footer. It loads only `tokens.css`, `base.css` and `holding.css` — no app modules.
-
-The routes below belong to the **paused v0.4.1 app** (they return the holding page's "old link" note until the app is restored from tag `v0.4.1`):
-| Route | What it was (paused v0.4.1) |
+| Route | What it serves |
 | --- | --- |
-| `#/` | Showcase landing + Gallery wall: about hero (what OKTN is), the published album wall with category chips, search and sort (synced to `?q=`, `?cat=`, `?sort=`), Download band with GitHub card, About Me, Feedback and Change log |
-| `#/?to=section` | Jump to a landing section (`gallery`, `download`, `about`, `feedback`, `changelog`) — used by the top nav, footer and album pages |
-| `#/album/:id` | Album page — four layouts (Contact, Mosaic, Feature, Editorial), captions and stories, spec table, lightbox presentation, Copy link, Edit in Studio |
-| `#/studio` | Studio overview — stats, monthly activity chart, category breakdown, recent albums, sample album remove / restore |
-| `#/studio/albums` | Library — every album with status filter, search, category, sort, and per-row View in Gallery / Edit / Delete |
-| `#/studio/new` | New shoot — drop files or a folder, EXIF autofill, frames, captions, details, layout, cover, visibility |
-| `#/studio/album/:id` | Edit album — same editor, plus a direct **View in Gallery** link for published albums |
-| `#/studio/settings` | Studio → Settings — site-wide Light / Dark switch, colour theme presets, reset |
-
-## What's in the showcase (paused v0.4.1 app)
-
-While the holding page is live, visitors see only the notice above; these surfaces return when the app is restored from tag `v0.4.1`:
-
-- **Landing (`#/`)** — hero "SHOOT. KEEP. SHOW." with a plain answer to "what is this?", an acid ticker, Download band ("Take OKTN home.") with the GitHub card and three run steps, About Me ("Built for the shoot after the shoot."), Feedback (starts empty; rating + note, stored in this browser), the Gallery wall, Change log (curated public release notes parsed from `CHANGELOG.txt` at runtime) and a CTA band + footer.
-- **Gallery wall & album pages** — published albums only (the draft "Practice Room" sample stays in Studio). Search, category filters, sort and the URL query stay in sync. Lightbox supports keyboard, swipe, idle-hide chrome and fullscreen.
-- **Studio** — dashboard, library, upload/edit editor and Settings. Seeded with 5 labelled sample albums (39 frames, 4 published + 1 draft); sample albums can be removed and restored from the dashboard.
-- **Captions & stories** — every frame can carry a caption (≤140 chars, shown under the photo in Contact, Mosaic and Feature, and in the side margin on Editorial). An optional longer story (≤420 chars) is printed in the Editorial side margin on desktop and below the photo on mobile. Both fields are always editable in the editor so copy survives layout switches; one-time seed copy is filled from `src/data/seed-albums.js` (`hydrateSeedCopy`, rev-gated).
-- **View in Gallery** — published albums get an eye shortcut from the dashboard recent table, the library rows, and the editor toolbar; drafts do not.
+| `/` (`index.html`) | The holding page: status bar, ticker, "Under Major Change." hero, "What this means", "Being rebuilt now." band, old-link strip, footer |
+| `/#/studio`, `/#/album/…` (any non-empty hash) | The same holding page with the "Old link" strip revealed, pointing to OKTN GALLERY |
+| `download.html` | Planned separate download page (rebuild — not built yet; returns 404 until it ships) |
 
 ## Theme system
 
-One Light / Dark switch applies everywhere — on the current holding page (top-bar switch), and across the parked app (Gallery top bar, Studio chrome, Studio → Settings) once restored:
-
-- **Light** is the warm paper vocabulary in both rooms: paper `#f2eee4`, ink `#0e0e0c`, acid `#efe03c`, hard offset shadows. **Dark** is monochrome: near-black paper with light ink and light accents; the Gallery ticker/sticker and Studio buttons invert accordingly.
-- **Presets** swap the accent + paper family across the whole site: **Oktaneia Paper** (default), **Ember** (warm sand + vermilion), **Tide** (sea-glass + cyan), **Bloom** (orchid + lilac-pink). A Custom preset is shown as "Soon".
-- Stored in `localStorage` under `oktn-theme` as `{ "mode": "light" | "dark", "preset": "paper" | "ember" | "tide" | "bloom" }`, mirrored to `<html data-theme="…" data-preset="…">`. An inline early-boot script in `index.html` (the holding page) applies the saved mode + preset before first paint and its own switch toggles Dark/Light; the full engine for the app lives in `src/lib/theme.js`.
+- **Light** is warm paper (`#f2eee4`), ink `#0e0e0c`, acid `#efe03c`, hard offset shadows, 2px corners. **Dark** is monochrome: near-black paper, light ink, light accents.
+- **Presets** (shared with the app): **Oktaneia Paper** (default), **Ember** (warm sand + vermilion), **Tide** (sea-glass + cyan), **Bloom** (orchid + lilac-pink). Custom is "Soon".
+- Stored in `localStorage` under `oktn-theme` as `{ "mode": "light" | "dark", "preset": "paper" | "ember" | "tide" | "bloom" }`, mirrored to `<html data-theme="…" data-preset="…">`. The inline boot script in `index.html` applies the saved mode + preset before first paint; the holding page's own switch toggles Light/Dark and keeps the saved preset.
 - Accent rule: `--acid` is the loud colour and `--on-acid` is the ink placed on it (always dark, in both modes). Text on inverse bands uses `--cta-*` / `--inverse-*`; preset tokens live in `styles/tokens.css`.
 
-## Editing site copy + links
+## Brand kit
 
-> **While the holding page is live:** its copy lives inline in `index.html` (hero, "What this means", band steps, footer, release link to `releases/tag/v0.4.1`, GitHub links). The settings below drive the **paused v0.4.1 app** and take effect again once it is restored.
+- **Stacked Poster logo** — outlined Archivo Black `OK` stacked over `TN.` with an acid square period tilted −4°: `assets/brand/oktn-stacked.svg` (ink letters) and `assets/brand/oktn-stacked-reversed.svg` (paper letters); reference sheet `assets/brand/oktn-logo-sheet.png`. Every letter is an Archivo Black outline (OFL), so the SVGs need no webfont and never reflow. If you edit the logo, export the two stacked SVGs with the pad built in (viewBox `0 0 1836 1660`, 80-unit margin) and keep the period rotated −4°.
+- **Tile mark** — `assets/brand/oktn-mark.svg` (34px holding top bar, 30px on phones, Gallery top bar, Studio sidebar), `assets/favicon.svg`, `assets/apple-touch-icon.png` (180×180).
+- **Social profile pictures** — `assets/brand/social/`: full-bleed 1024×1024 PNG masters in three grounds — `oktn-profile-ink-1024.png` (primary: ink ground, paper letters, acid period), `oktn-profile-paper-1024.png` and `oktn-profile-acid-1024.png` — matching 400×400 quick-upload copies (`-400`), SVG masters (`oktn-profile-ink.svg`, `-paper.svg`, `-acid.svg`) and `oktn-profile-preview.png` (sheet of square, rounded and circle crops from 96px down to 20px). Upload the 1024 to Instagram, TikTok, YouTube, GitHub, Discord or Facebook, or the 400 to X / LinkedIn; every file is 1:1 with no baked-in rounded corners.
+- **Link preview** — `assets/og-under-change.png` (1200×630), rendered from the real Archivo Black / Archivo / DM Mono webfonts.
 
-Everything editable sits in `src/data/site-config.js`:
+## Editing the holding page
 
-| Constant | Field | Behaviour now |
-| --- | --- | --- |
-| `SITE` | `githubUrl` | `https://github.com/oktaneiastudios/OKTN-STUDIO` → GitHub card is a live link; "Get it on GitHub" download button and the pre-filled feedback issue link use it |
-| `SITE` | `downloadUrl` | `''` → Download button falls back to `githubUrl`; set a release ZIP URL to turn it into a direct "Download the app" button with a `download` attribute |
-| `SITE` | `feedbackEndpoint` | `''` → feedback stays in this browser's IndexedDB; set a Formspree / Web3Forms / own POST URL to forward it |
-| `SITE` | `contactEmail` | `''` → optional mailto fallback |
-| `SITE` | `githubLabel`, `githubNote` | `'github.com/oktaneiastudios/OKTN-STUDIO'`, `''` — display text used when `githubUrl` is empty |
-| `ABOUT`, `DOWNLOAD`, `FEEDBACK_INTRO` | copy | Early access demo copy; edit freely |
-| `SITE.version` | version | `0.4.1`; `SITE.versionName` `'Stacked poster'` — (paused app) drives ticker, sticker, footer, Change log "Current build" and the fallback entry; the holding page pins `v0.4.1` + `releases/tag/v0.4.1` directly |
+While the holding page is live, its copy lives inline in `index.html` (hero, "What this means", band steps, footer, release link to `https://github.com/oktaneiastudios/OKTN-GALLERY/releases/tag/v0.4.1`, GitHub links) and its styles in `styles/holding.css`. The app's editable copy (`src/data/site-config.js`) now lives in OKTN GALLERY.
 
-Version strings live in two places that must match: `SITE.version` / `SITE.versionName` in `src/data/site-config.js` and `package.json`; release notes go in `CHANGELOG.txt` (plain text, newest first — format `[x.y.z] — YYYY-MM-DD — title` then `- ` bullets; the landing Change log parses it at runtime).
+**`CHANGELOG.txt` is public and curated.** Only milestones worth showing visitors go in it — plain sentences on what changed and why it matters. The top block is a dated status notice (currently "Status — 2026-12-28 — Under major change", pointing to the OKTN GALLERY v0.4.1 release); the parser ignores it. Leave out file names, token or identifier names, code formatting, QA/contrast fixes and "version bump only" housekeeping. Internal engineering notes go in `DEVLOG.md`, which is listed in `.gitignore` — keep it local and never commit or deploy it.
 
-**`CHANGELOG.txt` is public and curated.** It is the Change log visitors read on the landing page, so only milestones worth showing people go in it — plain, visitor-facing sentences on what changed and why it matters (logo, profile pictures, Light/Dark + presets, layouts, publishing). Leave out file names, token or identifier names, code formatting, QA/contrast fixes and "version bump only" housekeeping; bullets are escaped as plain text, so Markdown backticks would show literally. Internal engineering notes go in `DEVLOG.md`, which is listed in `.gitignore` — keep it local and never commit or deploy it. Before pushing, read `CHANGELOG.txt` top to bottom as if you were a visitor.
+Version in `package.json` stays `0.4.1` for the holding page (a pause is not a release); bump it with the rebuild.
 
 ## Deploy to GitHub Pages
 
-The repo is a static site — no build command, no base path config, only relative URLs (plus the hash routes of the paused app). Target for this build: **<https://github.com/oktaneiastudios/OKTN-STUDIO>** served at **<https://oktaneiastudios.github.io/OKTN-STUDIO/>** (currently the "under major change" holding page).
+Pages serves `main` from the repository root, no build command, only relative URLs. `.nojekyll` is included so GitHub serves the files as-is.
 
-1. Create the public repository `oktaneiastudios/OKTN-STUDIO` on GitHub (no README, no .gitignore — this folder brings its own files).
-2. Push the contents of this folder to `main`:
-   ```powershell
-   git init -b main
-   git add -A
-   git commit -m "OKTN holding page — under major change (last build v0.4.1)"
-   git remote add origin https://github.com/oktaneiastudios/OKTN-STUDIO.git
-   git push -u origin main
-   ```
-3. In the repo: **Settings → Pages → Build and deployment → Deploy from a branch**, pick `main` and `/ (root)`.
-4. Open <https://oktaneiastudios.github.io/OKTN-STUDIO/>. `.nojekyll` is included so GitHub serves the files as-is. The holding page needs `index.html`, `styles/tokens.css`, `styles/base.css`, `styles/holding.css`, `assets/fonts/`, `assets/brand/oktn-mark.svg`, `assets/favicon.svg`, `assets/apple-touch-icon.png` and `assets/og-under-change.png`; it loads no app modules. When the app is restored, `src/`, `styles/`, `assets/` (including `styles/gallery.css`, `showcase.css`, `studio.css`) and `CHANGELOG.txt` deploy together as before.
-5. When the first packaged release is ready, upload a ZIP under GitHub Releases and paste its URL into `SITE.downloadUrl`; later fill `SITE.feedbackEndpoint` / `contactEmail` if wanted. `githubUrl` is already live.
-6. If you rename the repo or move to a custom domain, update `SITE.githubUrl`, `SITE.githubLabel`, the canonical / `og:url` / `og:image` / `twitter:image` URLs in `index.html`, and the footer GitHub link on the holding page.
+```powershell
+git add -A
+git commit -m "…"
+git push origin main
+```
 
-`server.mjs` is only a convenience preview server; GitHub Pages serves the same files with its own MIME types. The site works over HTTPS and from a subpath. Link previews read **`assets/og-under-change.png`** (1200×630, rendered around the Stacked Poster logo and the "Being rebuilt. Reopening soon." notice card on paper/acid). Preview a deploy locally with `node server.mjs` and open <http://localhost:4173/>; open <http://localhost:4173/#/studio> (or any old `#/album/…` link) to see the "Old link" strip. The paused v0.4.1 card lives in tag `v0.4.1` as `assets/og-cover.png`.
+Check the build with `gh api repos/oktaneiastudios/OKTN-STUDIO/pages/builds/latest --jq .status`. The holding page needs `index.html`, `styles/tokens.css`, `styles/base.css`, `styles/holding.css`, `assets/fonts/`, `assets/brand/oktn-mark.svg`, `assets/favicon.svg`, `assets/apple-touch-icon.png` and `assets/og-under-change.png`; it loads no app modules. Live, `app.html`, `src/`, `assets/og-cover.png` and `DEVLOG.md` correctly return 404.
 
-### Early access extras
+If you rename the repo or move to a custom domain, update the canonical / `og:url` / `og:image` / `twitter:image` URLs in `index.html` plus the footer GitHub link. Preview a deploy locally with `node server.mjs`; open <http://localhost:4173/#/studio> (or any old `#/album/…` link) to see the "Old link" strip.
 
-- **Backup & rollback** — the last public build sits behind annotated tag **`v0.4.1`** (pushed to origin, commit `a2cd850`) and a GitHub Release **v0.4.1** (source ZIP + notes; marked *Latest* by GitHub default). Local copies live in `E:\Arcode\AppBuild\_backups\` (outside the repo): `OKTN-v0.4.1-workspace-2026-12-27.zip` (tracked files), `OKTN-v0.4.1-history-2026-12-27.bundle` (`git clone` it for every ref), `DEVLOG-v0.4.1-2026-12-27.md` (internal notes) and `parked-app-index-v0.4.1.html` (the v0.4.1 app shell). **To reopen the v0.4.1 app:**
-  ```powershell
-  git checkout v0.4.1 -- index.html assets/og-cover.png
-  Remove-Item styles/holding.css, assets/og-under-change.png
-  ```
-  That restores the app shell + its OG card; the `src/`, `styles/` and `assets/` code is still in the tree. For a clean v0.4.1 preview instead: `git worktree add ..\OKTN-v0.4.1 v0.4.1`. The **holding page** is the commit after `a2cd850` (or re-apply it from this README's tree). Backup copies are outside git so they survive rebases/force-pushes.
-- **`LICENSE`** — MIT (© 2026 OKTN / Oktaneia). Update the copyright holder if you use a company entity.
-- **Logo kit** — `assets/brand/`: `oktn-stacked.svg` (primary: ink letters, acid period with 1.5px ink stroke, transparent ground), `oktn-stacked-reversed.svg` (paper letters + ink-stroked acid period for dark grounds), `oktn-mark.svg` (ink tile mark), `oktn-logo-sheet.png` (1200×800 reference sheet). Every letter is an Archivo Black outline (OFL), so the SVGs need no webfont and never reflow. `assets/favicon.svg` and `assets/apple-touch-icon.png` use the tile mark; the Gallery top bar and Studio sidebar show it at 34px (30px on phones). If you edit the logo, export the two stacked SVGs with the pad built in (viewBox `0 0 1836 1660`, 80-unit margin) and keep the period rotated −4°.
-- **Social profile pictures** — `assets/brand/social/`: full-bleed 1024×1024 PNG masters in three grounds — `oktn-profile-ink-1024.png` (primary: ink ground, paper letters, acid period), `oktn-profile-paper-1024.png` (paper ground, ink letters, acid period) and `oktn-profile-acid-1024.png` (acid ground, ink letters, paper-filled period) — plus matching 400×400 quick-upload copies (`oktn-profile-ink-400.png`, `-paper-400.png`, `-acid-400.png`). SVG masters (`oktn-profile-ink.svg`, `-paper.svg`, `-acid.svg`) and `oktn-profile-preview.png` (1200×800 sheet showing square, rounded and circle crops from 96px down to 20px) are in the same folder. Upload the 1024 PNG to Instagram, TikTok, YouTube, GitHub, Discord or Facebook, or the 400 to X / LinkedIn; every file is 1:1 with no baked-in rounded corners and the lockup is centred so its farthest point clears the inscribed circle crop by 44px at 1024px (24px legs and the period stay readable at 24px).
-- **Feedback** — no seeded quotes: the board shows "No feedback yet." and an empty summary until someone posts. Each entry stays in that browser's IndexedDB and can be removed by its author. The GitHub issue link is generated from `SITE.githubUrl` (delete the helper `repoIssuesUrl` in `src/views/gallery.js` if you'd rather not collect feedback via issues).
-- **Samples** — five sample albums (39 frames; 4 published + 1 draft) stay on to demo layouts, captions/stories and theming; they are marked as samples in Studio and can be removed/restored from the dashboard.
+## Backup & rollback
 
-## Data & storage (local-first — paused app)
+- **Before the pause** (2026-12-27): annotated tag `v0.4.1` on `a2cd850` (pushed to origin), GitHub Release "v0.4.1 - The Stacked Poster (backup before major changes)" and local `E:\Arcode\AppBuild\_backups\` (`OKTN-v0.4.1-workspace-2026-12-27.zip`, `OKTN-v0.4.1-history-2026-12-27.bundle`, `DEVLOG-v0.4.1-2026-12-27.md`, `release-notes-v0.4.1.md`, `parked-app-index-v0.4.1.html`).
+- **After the repo split** (2026-12-28): the working app lives in [OKTN GALLERY](https://github.com/oktaneiastudios/OKTN-GALLERY) with its own tag + Release `v0.4.1` (`OKTN-GALLERY-v0.4.1.zip`). This website repo's `v0.4.1` tag still holds the complete pre-split tree (site + app) as a safety net, and its `v0.4.1` GitHub Release is the last pre-split website snapshot.
 
-The holding page stores only `oktn-theme` (mode + preset) in `localStorage`; nothing else. The notes below describe the parked v0.4.1 app.
+To inspect or preview the pre-split v0.4.1 site/app from this repo without touching `main`:
 
-- IndexedDB database **`oktn-db`** (stores: `albums`, `frames`, `meta`). A pre-rebrand `proof-db` archive is imported once on upgrade (`meta.migratedFromProof`); the legacy database is left untouched. `meta.seedCopy` (rev 2) fills seed captions/stories once and never overwrites your copy.
-- Uploads are resized in-browser before storage; EXIF fills date and gear where present. Sample albums carry `seed: true`.
-- Feedback written in this demo is kept in `meta` in the same browser (no seeded entries and no sample feedback array). Demo mode does not send anything to a server; set `SITE.feedbackEndpoint` to POST there as well.
-- Seed albums and journals are labelled demo content; sample photographs come from [Lorem Picsum](https://picsum.photos) (Unsplash originals), stored locally in `assets/seed/` so the app works offline.
+```powershell
+git worktree add ..\OKTN-STUDIO-v0.4.1 v0.4.1      # clean pre-split v0.4.1 checkout next to this repo
+# or copy single files out of the tag, e.g. the old app shell:
+git show v0.4.1:index.html > ..\_backups\parked-app-index-v0.4.1.html
+```
+
+The holding page itself is on `main` (`5519a55` introduced it; the split commit followed). Backup copies are outside git so they survive rebases and force-pushes.
+
+## Docs & sidecar
+
+- `CHANGELOG.txt` — public, visitor-facing milestones plus the dated status notice at the top.
+- `DEVLOG.md` — local-only engineering notes (gitignored, never deployed).
+- `DESIGN.md` — the design system: tokens, typography, rules, and the holding-page components (plus the inherited app-side vocabulary kept for the rebuild).
+- `PRODUCT.md` — product truth, users, status and the two-repository split.
+- `.impeccable/surfaces/gallery.md` — surface brief; `.impeccable/design.json` — design sidecar whose `narrative` mirrors `DESIGN.md` (north star, overview, key characteristics, named rules, do's and don'ts).
+
+Whenever `DESIGN.md` changes, rebuild the sidecar narrative verbatim from those `DESIGN.md` sections, then run:
+
+```powershell
+& 'E:\Arcode\AppBuild\.opencode\skills\impeccable\scripts\impeccable.cmd' design-sidecar stamp --target .
+& 'E:\Arcode\AppBuild\.opencode\skills\impeccable\scripts\impeccable.cmd' detect --json    # must print []
+```
+
+The recorded digest must equal the SHA-256 of the LF-normalized `DESIGN.md`.
 
 ## Project map
 
 ```
-index.html             PUBLIC holding page: "under major change" notice, theme boot, Light/Dark switch, old-link note, OG meta
+index.html             live holding page: "under major change" notice, theme boot, Light/Dark switch, old-link strip, OG meta
 .nojekyll              tells GitHub Pages to serve files as-is
 LICENSE                MIT
-server.mjs             tiny zero-dependency static preview server
+server.mjs             tiny zero-dependency static preview server (node server.mjs, port 4173)
+package.json           name + version (0.4.1 while the holding page is live)
 styles/
   tokens.css           colours, type, motion, theme + preset token sets
-  base.css             reset, focus, selection, toast, reduced motion
+  base.css             reset, focus, selection, skip link, toast, reduced motion, grain
   holding.css          holding page only (top bar, ticker, hero + burst, band, old-link strip, footer)
-  gallery.css          [paused app] Gallery wall, album layouts, editorial margin, lightbox
-  showcase.css         [paused app] landing showcase sections, theme switch, feedback, change log
-  studio.css           [paused app] Studio chrome, dashboard, library, editor, Settings, phone rules
-src/                   [paused app — not loaded by the holding page]
-  main.js              hash router, room switch, view transitions, dirty guard
-  data/
-    site-config.js     editable copy + link placeholders
-    seed-albums.js     generated sample albums (see assets/seed/)
-  lib/
-    theme.js           theme engine (light/dark + presets, storage, cross-tab sync)
-    changelog.js       CHANGELOG.txt parser
-    store.js           IndexedDB archive, seed copy, feedback, legacy migration
-    util.js, exif.js, image.js, rows.js, ui.js
-  views/
-    gallery.js         showcase landing, public chrome, feedback, wall, footer
-    album.js           album page, layouts, lightbox
-    studio-chrome.js   Studio sidebar + top bar + drawer
-    studio.js          dashboard + library
-    editor.js          new shoot / edit album + live preview
-    settings.js        Studio → Settings
 assets/
-  brand/               OKTN logo kit: stacked poster (ink + reversed), tile mark, logo sheet
+  brand/               Stacked Poster logo kit: stacked (ink + reversed), tile mark, logo sheet
   brand/social/        social profile pictures: 1024² & 400² PNGs (ink / paper / acid), SVG masters, preview sheet
-  seed/                78 sample photographs (800 / 1600 px)
-  fonts/               Archivo Black, Archivo variable, DM Mono
+  fonts/               Archivo Black, Archivo variable, DM Mono (self-hosted)
   og-under-change.png  1200×630 holding-page link-preview card (Stacked Poster logo + "Being rebuilt. Reopening soon." notice)
   favicon.svg          tile mark (OKTN, acid period)
   apple-touch-icon.png 180×180 tile mark for iOS home screens
 Ideas/                 original moodboard references (kept untouched)
-CHANGELOG.txt          curated public release notes (parsed by the landing page)
+CHANGELOG.txt          curated public release notes + status notice
 DEVLOG.md (local only) internal engineering notes — gitignored, never published
 DESIGN.md              design system: tokens, typography, rules
 PRODUCT.md             product truth
@@ -164,6 +154,10 @@ README.md
 .impeccable/           surface brief + design sidecar
 ```
 
-## Sample photo credits
+Planned in the rebuild (not in the tree yet): `download.html`, `styles/site.css`, `site/motion.js` (shared motion engine).
 
-Sample photographs are from [Lorem Picsum](https://picsum.photos) (Unsplash originals), stored locally in `assets/seed/` so the app works offline. The seed albums, their journal copy and stories are demo content, not real client work. Feedback is not seeded — the board starts empty.
+Not in this repository anymore: `src/` (app modules), `styles/gallery.css`, `styles/showcase.css`, `styles/studio.css`, `assets/seed/` (sample photographs) — see [OKTN GALLERY](https://github.com/oktaneiastudios/OKTN-GALLERY).
+
+## License
+
+MIT — see `LICENSE` (© 2026 OKTN / Oktaneia). Brand kit and social exports are part of the OKTN identity; do not reuse them for other projects. Sample photographs (Lorem Picsum / Unsplash originals) live in OKTN GALLERY as labelled demo content.

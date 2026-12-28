@@ -1,8 +1,8 @@
 {
-  "name": "oktn",
+  "name": "oktn-studio",
   "version": "0.4.1",
   "private": true,
-  "description": "OKTN (Oktaneia) — a local-first shoot archive for photographers: Studio workspace + paper-editorial Gallery showcase (public site currently serving the 'under major change' holding page).",
+  "description": "OKTN STUDIO (Oktaneia) — web-only showcase site: brand kit, change log and the 'under major change' holding page while the site is rebuilt. The shoot archive app lives in the separate OKTN-GALLERY repository.",
   "type": "module",
   "scripts": {
     "start": "node server.mjs"

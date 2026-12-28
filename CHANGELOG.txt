@@ -5,10 +5,11 @@ One heading per release:
 [version] — YYYY-MM-DD — release name
 Then dash bullets, wrapped lines indented by two spaces.
 
-Status — 2026-12-27 — Under major change
+Status — 2026-12-28 — Under major change
 OKTN is being rebuilt. The early access demo is paused while the next version takes
-shape — thank you for the feedback. The last public build, v0.4.1 The Stacked Poster,
-is saved on GitHub Releases: github.com/oktaneiastudios/OKTN-STUDIO/releases/tag/v0.4.1
+shape — thank you for the feedback. The app has moved to its own repository, OKTN
+GALLERY, with the last public build, v0.4.1 The Stacked Poster, saved on its GitHub
+Releases: github.com/oktaneiastudios/OKTN-GALLERY/releases/tag/v0.4.1
 The entries below are the milestones from the early access builds.
 
 [0.4.1] — 2026-12-27 — The Stacked Poster
